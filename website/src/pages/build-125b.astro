@@ -1,0 +1,764 @@
+---
+import Base from '../layouts/Base.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+
+const designABom = [
+	{ cat: 'Compute', part: 'Raspberry Pi Zero 2 W', spec: 'Quad-core Cortex-A53 1 GHz, 512 MB RAM', src: 'Approved reseller', qty: 1, q1: 15.0, q5: 15.0, q25: 15.0 },
+	{ cat: 'Compute', part: '32 GB microSDHC UHS-I (A1)', spec: 'OS, namchaind and NAM models', src: 'SanDisk / Kingston', qty: 1, q1: 5.0, q5: 4.5, q25: 4.0 },
+	{ cat: 'Codec', part: 'SparkFun-style WM8960 breakout', spec: '25.4 × 40.64 mm, 24 MHz osc, Qwiic', src: 'AliExpress', qty: 1, q1: 9.0, q5: 8.5, q25: 7.8 },
+	{ cat: 'PCB', part: 'zero-125b-hat 2-layer PCB', spec: '57 × 65 mm, 1.6 mm HASL (100% THT)', src: 'JLCPCB ($2 / 5 pcs)', qty: 1, q1: 2.0, q5: 1.2, q25: 0.65 },
+	{ cat: 'Power', part: '5 V 1 A SIP-3 buck module', spec: 'Traco TSR 1-2450E (or DD4012SA ~$1.50)', src: 'Mouser / AliExpress', qty: 1, q1: 3.5, q5: 3.2, q25: 2.8 },
+	{ cat: 'Power', part: 'Protection, L78L05ACZ & 10 µH filter', spec: 'MF-R075 PPTC, 1N5819, P6KE15A, L78L05, 10 µH', src: 'LCSC', qty: 5, q1: 0.68, q5: 0.56, q25: 0.42 },
+	{ cat: 'Audio', part: 'TLC2272CP dual CMOS op-amp + socket', spec: 'DIP-8 rail-to-rail 1 MΩ buffer & VBIAS', src: 'LCSC C74308 / Mouser', qty: 1, q1: 1.55, q5: 1.36, q25: 1.17 },
+	{ cat: 'Control', part: 'MCP3008-I/P 8-ch 10-bit SPI ADC + socket', spec: 'DIP-16 (5 pots + 3 spare channels)', src: 'DigiKey / LCSC C2890491', qty: 1, q1: 3.3, q5: 3.01, q25: 2.62 },
+	{ cat: 'Bypass', part: '2× Omron G6K-2P-Y-DC5 DPDT relays', spec: '5.2 mm low-profile THT + 2× BC337 + 2× 1N4148', src: 'LCSC C80087', qty: 2, q1: 2.52, q5: 2.4, q25: 2.16 },
+	{ cat: 'Passives', part: 'Caps (25×) & 1/4 W resistors (24×)', spec: '7 mm electrolytics, 2× 10 µF bipolar, 100 nF film/MLCC', src: 'LCSC / Tayda', qty: 49, q1: 2.22, q5: 1.72, q25: 1.33 },
+	{ cat: 'Headers', part: '2×20 Pi socket + 2× 1×16 WM8960 sockets', spec: 'Standard 2.54 mm female headers (B.Cu)', src: 'LCSC / AliExpress', qty: 3, q1: 0.95, q5: 0.75, q25: 0.55 },
+	{ cat: 'Enclosure', part: 'DaierTek 125B / Hammond 1590N1', spec: '122 × 66 × 39.5 mm die-cast aluminium', src: 'Amazon / Tayda', qty: 1, q1: 8.9, q5: 8.2, q25: 7.4 },
+	{ cat: 'Controls', part: '5× 9 mm B10K pots + 5× 15 mm knobs', spec: 'Alpha RD901F shallow body (7.5 mm)', src: 'Tayda / LMS', qty: 10, q1: 6.5, q5: 5.65, q25: 4.75 },
+	{ cat: 'Controls', part: '2× mini SPDT toggles + SPST footswitch + LED', spec: 'Soft-touch momentary FS, 5 mm LED + bezel', src: 'Tayda / LMS', qty: 4, q1: 3.2, q5: 2.75, q25: 2.3 },
+	{ cat: 'Jacks', part: '2× 1/4 in mono TS jacks + 9 V DC barrel', spec: 'Top-mounted North wall (insulated DC jack)', src: 'Tayda', qty: 3, q1: 2.35, q5: 2.05, q25: 1.75 },
+	{ cat: 'Hardware', part: 'M2.5 standoffs, 2 mm thermal pad & wire', spec: '4× 2 mm + 4× 11 mm + 2× 14.5 mm + 24 AWG', src: 'Assortment share', qty: 1, q1: 2.4, q5: 1.9, q25: 1.4 },
+];
+
+const designBBom = [
+	{ cat: 'Compute', part: 'Raspberry Pi Zero 2 W + 32 GB microSD', spec: 'Identical compute core to Design A', src: 'Reseller / Retail', qty: 2, q1: 20.0, q5: 19.5, q25: 19.0 },
+	{ cat: 'PCB + PCBA', part: 'zero-125b-hat-smd 2L PCB + JLCPCB PCBA', spec: 'Single-sided SMD setup, stencil & fee share', src: 'JLCPCB Economic PCBA', qty: 1, q1: 24.0, q5: 6.2, q25: 2.2 },
+	{ cat: 'Power', part: 'TPS562201DDCR 2 A buck + LDOs + protection', spec: 'C90061, 4.7 µH, AMS1117-5.0, ME6211C33, PPTC/TVS', src: 'LCSC / JLCPCB', qty: 7, q1: 0.52, q5: 0.43, q25: 0.34 },
+	{ cat: 'Codec', part: 'PCM1808PWR + PCM5102APWR + 24.576 MHz osc', spec: 'I²S master 24-bit ADC + 112 dB DirectPath DAC', src: 'LCSC C55513 / C107671', qty: 3, q1: 2.49, q5: 2.25, q25: 1.95 },
+	{ cat: 'Audio + ADC', part: 'OPA2197IDR (SOIC-8) + MCP3008-I/SL (SOIC-16)', spec: '1 MΩ buffer + 5-pot SPI0 ADC', src: 'LCSC C139363 / C2651321', qty: 2, q1: 4.24, q5: 3.9, q25: 3.43 },
+	{ cat: 'Bypass', part: '2× Omron G6K-2F-Y-TR DC5 SMD relays + drivers', spec: 'Factory-soldered 5.2 mm relays + MMBT3904 + 1N4148WS', src: 'LCSC C47190', qty: 6, q1: 1.98, q5: 1.88, q25: 1.74 },
+	{ cat: 'SMD Passives', part: '0603/0805 MLCCs (32×), elec (2×), 0603 R (25×)', spec: 'LCSC Basic parts (zero extended-part fee)', src: 'JLCPCB Basic', qty: 59, q1: 1.05, q5: 0.8, q25: 0.54 },
+	{ cat: 'Header', part: '2×20 (40-pin) female Pi header (hand solder)', spec: 'Only THT header needed on Design B', src: 'LCSC C225505', qty: 1, q1: 0.45, q5: 0.35, q25: 0.25 },
+	{ cat: 'Enclosure + Panel', part: 'DaierTek 125B + 5 pots/knobs + 2 toggles + FS + jacks + hardware', spec: 'Identical enclosure and off-board hardware to Design A', src: 'Amazon / Tayda', qty: 19, q1: 23.35, q5: 20.55, q25: 17.6 },
+];
+---
+
+<Base
+	title="Build a Sub-$80 125B NAM Guitar Pedal — pedal.science"
+	description="Open 3D layout, KiCad 10 PCB designs (DIY through-hole and JLCPCB SMD), verified bills of materials, drill template and assembly guide for a Raspberry Pi Zero 2 W NAM pedal in a DaierTek 125B enclosure."
+>
+	<div class="wrap">
+		<header class="topbar">
+			<a class="brand" href="/">pedal.science</a>
+			<nav class="pills" aria-label="Page sections">
+				<a href="#alternatives">Alternatives &amp; costs</a>
+				<a href="#parts">Parts gallery</a>
+				<a href="#bom">BOM</a>
+				<a href="#circuits">Circuits &amp; PCBs</a>
+				<a href="#assembly">Assembly guide</a>
+			</nav>
+			<ThemeSwitch />
+		</header>
+
+		<section class="hero">
+			<div class="hero-copy">
+				<p class="eyebrow">Open Hardware Build Guide · DaierTek 125B / Hammond 1590N1</p>
+				<h1>A sub-$80 NAM guitar pedal in a standard 125B stompbox</h1>
+				<p class="lead">
+					A single-channel Neural Amp Modeler pedal built around a Raspberry Pi Zero 2 W and one
+					custom 57 × 65 mm audio-and-control HAT. It runs off a standard 9 V DC centre-negative
+					pedalboard supply (≥ 500 mA), gives you a 1 MΩ buffered guitar input, five panel knobs
+					read by the Pi, a noise gate switch, a true-bypass / buffered-bypass selector and a
+					soft-touch footswitch — with total parts under $70 for a one-off DIY build or under $56 in
+					batches of five.
+				</p>
+				<div class="stat-row">
+					<div class="stat">
+						<span class="stat-val">$69.07</span>
+						<span class="stat-lbl">Design A DIY parts (Qty 1)</span>
+					</div>
+					<div class="stat">
+						<span class="stat-val">$55.86</span>
+						<span class="stat-lbl">Design B PCBA parts (Qty 5)</span>
+					</div>
+					<div class="stat">
+						<span class="stat-val">122 × 66 mm</span>
+						<span class="stat-lbl">DaierTek 125B footprint</span>
+					</div>
+					<div class="stat">
+						<span class="stat-val">0</span>
+						<span class="stat-lbl">Collisions · ERC · DRC errors</span>
+					</div>
+				</div>
+				<p class="caveat">
+					<strong>Performance status:</strong> The Raspberry Pi Zero 2 W has not yet been
+					benchmarked on real hardware with <code>namchaind</code>. Current estimates put one NAM
+					A2-Full model at roughly 0.55 – 0.80 of a Cortex-A53 core, leaving headroom for EQ and
+					the noise gate, but this remains a design target until measured on hardware.
+				</p>
+			</div>
+			<div class="hero-media">
+				<figure class="card-img">
+					<img src="/125b/hero-125b-closed.png" alt="Rendered DaierTek 125B NAM pedal with five knobs, two mini toggles, orange ON LED and footswitch" />
+					<figcaption>Closed DaierTek 125B stompbox: Gain, Level, Bass, Mid, Treble, Gate and TB/BUF toggles, ON LED and soft-touch footswitch.</figcaption>
+				</figure>
+				<div class="hero-pair">
+					<figure class="card-img">
+						<img src="/125b/hero-125b-ghost.png" alt="Transparent ghost view showing zero-125b-hat above Pi Zero 2 W and WM8960 breakout" />
+						<figcaption>Ghost view: Pi Zero 2 W (West) and WM8960 breakout (East, upside-down) sit side-by-side underneath the HAT.</figcaption>
+					</figure>
+					<figure class="card-img">
+						<img src="/125b/hero-family.png" alt="Three-pedal family lineup comparing 1590DD, 1590BB2 and 125B enclosures" />
+						<figcaption>Size comparison alongside the full-featured 1590DD and 1590BB2 modular pedals.</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section id="alternatives" class="sec">
+			<h2>Design alternatives and total costs</h2>
+			<p class="intro">
+				Both custom HATs share the exact same 57 × 65 mm outline, six M2.5 mounting holes, 40-pin Pi
+				GPIO map and 125B enclosure drilling, so you can choose based on how many pedals you are
+				building and whether you prefer hand soldering or factory SMD assembly. All figures below
+				are verified parts totals in USD, excluding shipping and local taxes (typically +$6 – $10
+				for a single build).
+			</p>
+
+			<div class="alt-grid">
+				<article class="panel accent-border">
+					<span class="tag">Design A · Recommended for DIY (Qty 1)</span>
+					<h3>Through-hole carrier HAT + WM8960 breakout</h3>
+					<p>
+						Uses an AliExpress SparkFun-style WM8960 breakout (~$9) plugged upside-down under the
+						East half of a 100% through-hole 2-layer PCB (<code>zero-125b-hat</code>). Zero SMD
+						soldering, socketed DIP-8 op-amp (<code>TLC2272CP</code>) and DIP-16
+						<code>MCP3008</code>, and reuses the project's existing <code>wm8960-codec-master.dts</code>
+						overlay.
+					</p>
+					<ul class="totals">
+						<li><span>Qty 1 parts</span><strong>$69.07</strong></li>
+						<li><span>Qty 5 / pedal</span><strong>$62.75</strong></li>
+						<li><span>Qty 25 / pedal</span><strong>$56.16</strong></li>
+					</ul>
+				</article>
+
+				<article class="panel">
+					<span class="tag">Design B · Recommended for kits &amp; batches (Qty 5+)</span>
+					<h3>JLCPCB Economic PCBA integrated SMD HAT</h3>
+					<p>
+						Drops the external breakout completely and puts a <code>PCM1808PWR</code> I²S master
+						ADC, <code>PCM5102APWR</code> 112 dB DirectPath DAC, 24.576 MHz oscillator,
+						<code>TPS562201</code> 2 A buck, <code>OPA2197IDR</code> buffer and SMD
+						<code>G6K-2F-Y</code> relays on the top of <code>zero-125b-hat-smd</code>. You only
+						hand-solder the 40-pin Pi header and panel wires.
+					</p>
+					<ul class="totals">
+						<li><span>Qty 1 (incl. setup)</span><strong>$78.08</strong></li>
+						<li><span>Qty 5 / pedal</span><strong>$55.86</strong></li>
+						<li><span>Qty 25 / pedal</span><strong>$47.05</strong></li>
+					</ul>
+				</article>
+
+				<article class="panel">
+					<span class="tag">Design C · Comparison only</span>
+					<h3>Separate off-the-shelf breakouts / Waveshare HAT</h3>
+					<p>
+						Wiring separate <code>PCM1808</code> + <code>PCM5102A</code> + <code>Mini560</code>
+						breakouts or a Waveshare WM8960 HAT looks cheap (~$64 – $74), but lacks a 1 MΩ guitar
+						buffer, 9 V protection, 5-pot ADC and relay bypass. External 24.576 MHz clock wires are
+						prone to noise, and stacking a second board exceeds the 125B's 35 mm internal height.
+					</p>
+					<ul class="totals">
+						<li><span>Qty 1 estimate</span><strong>~$64 – $74</strong></li>
+						<li><span>Clocking / height</span><strong>Fragile</strong></li>
+						<li><span>Verdict</span><strong>Use A or B</strong></li>
+					</ul>
+				</article>
+			</div>
+		</section>
+
+		<section id="parts" class="sec">
+			<h2>Parts gallery and exploded stack</h2>
+			<p class="intro">
+				Every major sub-assembly that goes inside the DaierTek 125B. Putting the Pi Zero 2 W (West)
+				and WM8960 breakout (East) side-by-side underneath the HAT leaves 3.4 mm of clear air below
+				the five shallow 9 mm pots and keeps the soft-touch footswitch completely clear in the
+				South bay.
+			</p>
+			<div class="gallery">
+				<figure class="card-img">
+					<img src="/125b/part-enclosure.png" alt="DaierTek 125B enclosure shell and base lid" />
+					<figcaption><strong>DaierTek 125B / 1590N1 ($8.90)</strong> — 122 × 66 × 39.5 mm die-cast aluminium box with top-mounted North wall jacks.</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/part-pi-zero.png" alt="Raspberry Pi Zero 2 W with 40-pin header and thermal pad" />
+					<figcaption><strong>Raspberry Pi Zero 2 W ($15.00)</strong> — Mounts on 2 mm nylon standoffs with a 2 mm thermal pad to the aluminium base lid; microSD faces South.</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/photo-wm8960-real.jpg" alt="Real photograph of SparkFun-style WM8960 audio codec breakout board" />
+					<figcaption><strong>WM8960 breakout (~$9.00, Design A)</strong> — Real bench photo showing the 24 MHz oscillator and dual 1×16 rows (22.86 mm spacing).</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/part-hat.png" alt="Populated zero-125b-hat 2-layer through-hole PCB" />
+					<figcaption><strong>zero-125b-hat PCB (~$2.00 bare)</strong> — 57 × 65 mm 2-layer board holding power, 1 MΩ buffer, 2× G6K relays, MCP3008 ADC and wire pads.</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/part-controls.png" alt="Panel hardware: five pots with knobs, two mini toggles, footswitch, jacks and LED" />
+					<figcaption><strong>Panel hardware (~$12.05)</strong> — 5× Alpha 9 mm B10K pots, 2× mini SPDT toggles, soft-touch SPST footswitch, 5 mm LED and top jacks.</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/assembly-exploded.png" alt="Exploded four-tier assembly view of the 125B pedal" />
+					<figcaption><strong>Exploded 4-tier stack</strong> — Base lid → Pi Zero 2 W + upside-down WM8960 → zero-125b-hat → top panel controls.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section id="bom" class="sec">
+			<h2>Itemised bills of materials</h2>
+			<p class="intro">
+				Grouped line-by-line parts lists for both KiCad boards (full individual-designator CSVs are
+				included in the repository under <code>pedal-codec/hardware/zero-125b-hat/fab/</code> and
+				<code>zero-125b-hat-smd/fab/</code>).
+			</p>
+
+			<h3>Design A — DIY Through-Hole HAT + WM8960 Breakout</h3>
+			<div class="tbl-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Category</th>
+							<th>Part</th>
+							<th>Specification</th>
+							<th>Source</th>
+							<th class="num">Qty</th>
+							<th class="num">Qty 1</th>
+							<th class="num">Qty 5</th>
+							<th class="num">Qty 25</th>
+						</tr>
+					</thead>
+					<tbody>
+						{designABom.map((r) => (
+							<tr>
+								<td><code>{r.cat}</code></td>
+								<td><strong>{r.part}</strong></td>
+								<td>{r.spec}</td>
+								<td>{r.src}</td>
+								<td class="num">{r.qty}</td>
+								<td class="num">${r.q1.toFixed(2)}</td>
+								<td class="num">${r.q5.toFixed(2)}</td>
+								<td class="num">${r.q25.toFixed(2)}</td>
+							</tr>
+						))}
+					</tbody>
+					<tfoot>
+						<tr>
+							<td colspan="4"><strong>Total parts cost per pedal (Design A, excl. shipping/tax)</strong></td>
+							<td class="num"><strong>91</strong></td>
+							<td class="num"><strong>$69.07</strong></td>
+							<td class="num"><strong>$62.75</strong></td>
+							<td class="num"><strong>$56.16</strong></td>
+						</tr>
+					</tfoot>
+				</table>
+			</div>
+
+			<h3>Design B — JLCPCB Economic PCBA Integrated SMD HAT</h3>
+			<div class="tbl-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Category</th>
+							<th>Part</th>
+							<th>Specification</th>
+							<th>Source</th>
+							<th class="num">Qty</th>
+							<th class="num">Qty 1</th>
+							<th class="num">Qty 5</th>
+							<th class="num">Qty 25</th>
+						</tr>
+					</thead>
+					<tbody>
+						{designBBom.map((r) => (
+							<tr>
+								<td><code>{r.cat}</code></td>
+								<td><strong>{r.part}</strong></td>
+								<td>{r.spec}</td>
+								<td>{r.src}</td>
+								<td class="num">{r.qty}</td>
+								<td class="num">${r.q1.toFixed(2)}</td>
+								<td class="num">${r.q5.toFixed(2)}</td>
+								<td class="num">${r.q25.toFixed(2)}</td>
+							</tr>
+						))}
+					</tbody>
+					<tfoot>
+						<tr>
+							<td colspan="4"><strong>Total parts cost per pedal (Design B, excl. shipping/tax)</strong></td>
+							<td class="num"><strong>100</strong></td>
+							<td class="num"><strong>$78.08</strong></td>
+							<td class="num"><strong>$55.86</strong></td>
+							<td class="num"><strong>$47.05</strong></td>
+						</tr>
+					</tfoot>
+				</table>
+			</div>
+		</section>
+
+		<section id="circuits" class="sec">
+			<h2>Circuits, PCBs and relay bypass</h2>
+			<p class="intro">
+				Both KiCad 10 boards are 57.0 × 65.0 mm 2-layer PCBs with solid ground pours on top and
+				bottom. Both schematics pass KiCad ERC with 0 errors and 0 warnings, and both PCBs are
+				100% pad-connected with 0 JLCPCB manufacturing DRC errors. Two low-profile 5.2 mm DPDT relays
+				(<code>K1</code> and <code>K2</code>) handle bypass switching so the high-impedance guitar
+				signal never travels up to the front-panel toggle, and passive True Bypass is guaranteed
+				automatically whenever power is off or the Pi is booting.
+			</p>
+
+			<div class="pcb-grid">
+				<figure class="card-img">
+					<img src="/125b/pcb-design-a-top.png" alt="KiCad 3D top render of Design A through-hole HAT" />
+					<figcaption><strong>Design A (top)</strong> — 72 through-hole parts, socketed DIP-8/DIP-16, 2× G6K-2P-Y relays, SIP-3 buck and edge wire pads.</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/pcb-design-a-bottom.png" alt="KiCad 3D bottom render of Design A showing underside Pi and WM8960 sockets" />
+					<figcaption><strong>Design A (bottom)</strong> — 2×20 Pi Zero 2 W socket (centre) and 2× 1×16 WM8960 sockets (22.86 mm apart).</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/pcb-design-b-top.png" alt="KiCad 3D top render of Design B SMD JLCPCB PCBA HAT" />
+					<figcaption><strong>Design B (top)</strong> — 95 parts, single-sided SMD for JLCPCB Economic PCBA (PCM1808 + PCM5102A + TPS562201 + OPA2197).</figcaption>
+				</figure>
+				<figure class="card-img">
+					<img src="/125b/layout-125b-fit.svg" alt="2D mechanical fit plan and cross-sections inside DaierTek 125B" />
+					<figcaption><strong>Mechanical fit drawing</strong> — Plan and dual X-sections confirming 0 collisions inside the 60 × 116 × 35 mm conservative envelope.</figcaption>
+				</figure>
+			</div>
+
+			<div class="two-col">
+				<div>
+					<h3>Relay bypass truth table</h3>
+					<div class="tbl-wrap">
+						<table>
+							<thead>
+								<tr><th>State</th><th>TB/BUF</th><th>K1</th><th>K2</th><th>Audio path</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Power off / boot</td><td>Either</td><td>OFF</td><td>OFF</td><td>Passive True Bypass (hardwired NC)</td></tr>
+								<tr><td>Bypassed</td><td>TB</td><td>OFF</td><td>OFF</td><td>Unloaded passive True Bypass</td></tr>
+								<tr><td>Bypassed</td><td>BUF</td><td>ON</td><td>OFF</td><td>1 MΩ analogue Buffered Bypass</td></tr>
+								<tr><td>Active (ON)</td><td>Either</td><td>ON</td><td>ON</td><td>1 MΩ Buffer → Codec → Pi NAM → Out</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div>
+					<h3>Pi Zero 2 W GPIO map (shared by A &amp; B)</h3>
+					<div class="tbl-wrap">
+						<table>
+							<thead>
+								<tr><th>Function</th><th>GPIO (Pin)</th><th>Notes</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>WM8960 I²C1</td><td><code>2, 3</code> (3, 5)</td><td>Design A only (<code>0x1A</code>)</td></tr>
+								<tr><td>I²S Audio</td><td><code>18, 19, 20, 21</code></td><td>Codec master (48 kHz)</td></tr>
+								<tr><td>MCP3008 SPI0</td><td><code>8, 9, 10, 11</code></td><td>5 pots + 3 spare ch</td></tr>
+								<tr><td>Switches</td><td><code>17, 27, 22</code></td><td>FS, Gate, TB/BUF</td></tr>
+								<tr><td>LEDs / Relays</td><td><code>23, 24 / 5, 6</code></td><td>ON, Gate / K1, K2</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="assembly" class="sec">
+			<h2>Step-by-step assembly instructions</h2>
+			<div class="steps">
+				<article class="step">
+					<div class="step-head"><span class="step-num">1</span><h3>Drill the DaierTek 125B enclosure</h3></div>
+					<p>
+						Print the 1:1 drill template below at <strong>100% scale</strong> (turn off
+						"fit to page") and check the 50 mm scale bar with a steel ruler. Tape it to the box,
+						centre-punch every mark and drill with a stepped bit: Ø 7.3 mm for the 5 pots,
+						Ø 6.5 mm for the 2 toggles and LED clip, Ø 12.2 mm for the footswitch and 9 V DC jack,
+						and Ø 11.3 mm for the North wall IN and OUT jacks.
+					</p>
+					<figure class="card-img wide-svg">
+						<img src="/125b/drill-template-125b.svg" alt="1:1 printable drill template for DaierTek 125B top face and North wall" />
+						<figcaption>
+							1:1 drill template — <a href="/125b/drill-template-125b.svg" download>download SVG for 100% printing</a>.
+						</figcaption>
+					</figure>
+				</article>
+
+				<article class="step">
+					<div class="step-head"><span class="step-num">2</span><h3>Solder the HAT PCB (shortest to tallest)</h3></div>
+					<p>
+						<strong>Design A:</strong> Solder components on the top (<code>F.Cu</code>) in height
+						order: resistors (vertical 2.54 mm pitch), diodes (<code>1N5819</code>,
+						<code>P6KE15A</code>, <code>1N4148</code> — watch cathode bands), DIP-8 and DIP-16
+						sockets, the two cream <code>G6K-2P-Y-DC5</code> relays, <code>BC337-40</code> and
+						<code>L78L05ACZ</code> TO-92s, ceramic and 7 mm electrolytic capacitors (watch polarity),
+						the 10 µH inductor, and the horizontal 5 V SIP-3 buck. Flip the board over and solder the
+						<code>2×20</code> Pi socket and <code>2× 1×16</code> WM8960 sockets on the underside
+						(<code>B.Cu</code>). Leave <code>TLC2272CP</code>, <code>MCP3008</code> and the WM8960
+						out until after Step 3.
+					</p>
+					<p>
+						<strong>Design B:</strong> All SMD parts arrive soldered from JLCPCB. You only need to
+						solder the underside <code>2×20</code> Pi socket (<code>J_PI1</code>) and pre-tin the
+						off-board wire pads.
+					</p>
+				</article>
+
+				<article class="step">
+					<div class="step-head"><span class="step-num">3</span><h3>Bench power-up smoke test (before plugging in the Pi)</h3></div>
+					<p>
+						Connect a <strong>9 V DC centre-negative</strong> supply (≥ 500 mA) to <code>J_PWR</code>
+						with a multimeter on DC volts (black probe on <code>GND</code>). Verify all rails before
+						fitting any ICs or the Raspberry Pi Zero 2 W:
+					</p>
+					<ul>
+						<li><code>+9V_PROT</code> ≈ <strong>8.5 – 8.8 V</strong> (after the series Schottky)</li>
+						<li><code>+5V</code> = <strong>4.95 – 5.15 V</strong> (buck output to Pi pins 2 &amp; 4)</li>
+						<li><code>+9VA</code> ≈ <strong>8.4 – 8.7 V</strong> and <code>+5VA</code> = <strong>4.9 – 5.1 V</strong></li>
+						<li>On Design B also check <code>+3V3A</code> = <strong>3.25 – 3.35 V</strong></li>
+					</ul>
+					<p>
+						Power off, insert <code>TLC2272CP</code> and <code>MCP3008-I/P</code> into their sockets
+						(check pin-1 notches!), plug the WM8960 breakout upside-down into <code>J_WM_DIG</code>
+						and <code>J_WM_ANA</code>, and verify <code>VBIAS ≈ 4.2 – 4.4 V</code> on op-amp pin 7.
+					</p>
+				</article>
+
+				<article class="step">
+					<div class="step-head"><span class="step-num">4</span><h3>Prepare and mount the Raspberry Pi Zero 2 W</h3></div>
+					<p>
+						Flash your microSD card with the pedal OS image, enable SPI0 (<code>dtparam=spi=on</code>)
+						and the appropriate I²S overlay (<code>wm8960-codec-master</code> for Design A, or
+						generic slave <code>simple-audio-card</code> for Design B). Fit four 2 mm nylon standoffs
+						under the Pi, stick a 20 × 20 × 2.0 mm insulating silicone thermal pad under the RP3A0
+						chip so it presses gently against the aluminium base lid, and bolt the HAT onto the Pi
+						using four 11 mm M2.5 brass standoffs plus two 14.5 mm nylon standoffs at the East corners.
+					</p>
+				</article>
+
+				<article class="step">
+					<div class="step-head"><span class="step-num">5</span><h3>Mount panel hardware and complete off-board wiring</h3></div>
+					<p>
+						Bolt the five 9 mm pots, two mini toggles, 5 mm LED bezel, soft-touch footswitch and
+						North-wall jacks into the enclosure. Bend the mini toggle solder lugs sideways (or trim
+						them short) so they stay clear above the HAT. Keep the guitar <code>IN</code> pair short
+						and tightly twisted, and daisy-chain pot lug 1 (CCW) to <code>GND</code> and lug 3 (CW)
+						to <code>+3V3</code> before running each centre wiper (lug 2) to <code>J_POTS</code>.
+					</p>
+					<figure class="card-img wide-svg">
+						<img src="/125b/wiring-diagram-125b.svg" alt="Colour-coded off-board wiring diagram connecting jacks, pots, switches and LED to zero-125b-hat" />
+						<figcaption>Off-board wiring guide — all connections land on labelled 2.54 mm edge pads on both Design A and Design B.</figcaption>
+					</figure>
+				</article>
+
+				<article class="step">
+					<div class="step-head"><span class="step-num">6</span><h3>Close the lid and run the first play test</h3></div>
+					<p>
+						Check that no pot lugs or toggle terminals touch the HAT, seat the Pi/HAT stack onto the
+						base lid so the thermal pad makes contact, and fasten the four enclosure screws. With
+						power <strong>unplugged</strong>, plug guitar → IN and OUT → amp: you should hear clean,
+						uncoloured guitar signal through the passive True Bypass relays. Apply 9 V DC (≥ 500 mA),
+						wait ~20 seconds for the Pi to boot, press the footswitch to engage NAM (ON LED lights),
+						sweep all five knobs, and test both the Noise Gate toggle and the TB/BUF bypass selector.
+					</p>
+					<p class="note-box">
+						<strong>Wi-Fi note:</strong> Cast aluminium attenuates the Pi Zero 2 W's PCB antenna by
+						roughly 20 – 30 dB. Short-range phone/laptop connection to <code>ljoss</code> (1 – 3 m)
+						usually works via the plastic-bodied jacks; if you need longer Wi-Fi range, replace the
+						aluminium base lid with a 2 mm FR4 or acrylic plate.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<footer class="foot">
+			<p>
+				Open hardware documentation for <strong>pedal.science</strong>. KiCad 10 projects,
+				Gerber ZIPs, 3D STEP models, Blender scene and verified CSV BOMs live in
+				<code>pedal-codec/hardware/zero-125b-hat/</code> and
+				<code>pedal-codec/hardware/zero-125b-hat-smd/</code>.
+			</p>
+			<p><a href="/">← Back to pedal.science</a></p>
+		</footer>
+	</div>
+</Base>
+
+<style>
+	.wrap {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 1.5rem 1.25rem 4rem;
+	}
+	.topbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 2px solid var(--line);
+		margin-bottom: 2.25rem;
+	}
+	.brand {
+		font-family: var(--mono);
+		font-weight: 500;
+		font-size: 1.05rem;
+		text-decoration: none;
+	}
+	.pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.pills a {
+		font-size: 0.9rem;
+		text-decoration: none;
+		padding: 0.35rem 0.85rem;
+		border: 2px solid var(--line);
+		border-radius: var(--r-pill);
+	}
+	.pills a:hover {
+		background: var(--accent);
+		color: var(--on-fill);
+	}
+	.eyebrow {
+		font-family: var(--mono);
+		font-size: 0.85rem;
+		color: var(--muted);
+		margin: 0 0 0.6rem;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	h1 {
+		font-size: clamp(2rem, 4.2vw, 3.1rem);
+		margin: 0 0 1rem;
+	}
+	h2 {
+		font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+		margin: 0 0 0.75rem;
+		padding-top: 0.5rem;
+	}
+	h3 {
+		font-size: 1.2rem;
+		margin: 1.4rem 0 0.6rem;
+	}
+	.lead {
+		max-width: 68ch;
+		margin: 0 0 1.4rem;
+	}
+	.intro {
+		max-width: 72ch;
+		margin: 0 0 1.5rem;
+	}
+	.stat-row {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+		gap: 0.85rem;
+		margin: 1.25rem 0;
+	}
+	.stat {
+		border: 2px solid var(--line);
+		border-radius: var(--r-img);
+		padding: 0.85rem 1rem;
+		box-shadow: var(--lift);
+		background: var(--page);
+	}
+	.stat-val {
+		display: block;
+		font-family: var(--mono);
+		font-size: 1.45rem;
+		font-weight: 700;
+	}
+	.stat-lbl {
+		display: block;
+		font-size: 0.82rem;
+		color: var(--muted);
+		margin-top: 0.15rem;
+	}
+	.caveat,
+	.note-box {
+		border: 2px solid var(--line);
+		border-radius: var(--r-img);
+		padding: 0.9rem 1.1rem;
+		background: var(--raised);
+		font-size: 0.94rem;
+		max-width: 74ch;
+	}
+	.hero-media {
+		margin-top: 1.5rem;
+		display: grid;
+		gap: 1rem;
+	}
+	.hero-pair {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 1rem;
+	}
+	.card-img {
+		margin: 0;
+		border: 2px solid var(--line);
+		border-radius: var(--r-img);
+		overflow: hidden;
+		background: var(--page);
+		box-shadow: var(--lift);
+	}
+	.card-img img {
+		width: 100%;
+		background: #141416;
+	}
+	.wide-svg img {
+		background: #ffffff;
+		padding: 0.5rem;
+	}
+	.card-img figcaption {
+		padding: 0.7rem 0.95rem;
+		font-size: 0.88rem;
+		border-top: 2px solid var(--line);
+	}
+	.sec {
+		margin-top: 3.5rem;
+		padding-top: 2rem;
+		border-top: 2px solid var(--rule);
+	}
+	.alt-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+		gap: 1.1rem;
+	}
+	.panel {
+		border: 2px solid var(--line);
+		border-radius: var(--r-panel);
+		padding: 1.25rem;
+		box-shadow: var(--lift);
+		background: var(--page);
+		display: flex;
+		flex-direction: column;
+	}
+	.panel h3 {
+		margin-top: 0.6rem;
+	}
+	.panel p {
+		font-size: 0.95rem;
+		flex: 1;
+	}
+	.tag {
+		display: inline-block;
+		align-self: flex-start;
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		padding: 0.2rem 0.65rem;
+		border-radius: var(--r-pill);
+		border: 2px solid var(--line);
+		background: var(--raised);
+	}
+	.totals {
+		list-style: none;
+		padding: 0.75rem 0 0;
+		margin: 0.75rem 0 0;
+		border-top: 2px solid var(--rule);
+		font-family: var(--mono);
+		font-size: 0.92rem;
+	}
+	.totals li {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.25rem 0;
+	}
+	.gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1.1rem;
+	}
+	.pcb-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+		gap: 1.1rem;
+		margin-bottom: 1.5rem;
+	}
+	.two-col {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+		gap: 1.25rem;
+	}
+	.tbl-wrap {
+		overflow-x: auto;
+		border: 2px solid var(--line);
+		border-radius: var(--r-img);
+		margin-bottom: 1.5rem;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.88rem;
+	}
+	th,
+	td {
+		padding: 0.55rem 0.75rem;
+		text-align: left;
+		border-bottom: 1px solid var(--rule);
+		vertical-align: top;
+	}
+	thead th {
+		background: var(--raised);
+		border-bottom: 2px solid var(--line);
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		white-space: nowrap;
+	}
+	tfoot td {
+		background: var(--raised);
+		border-top: 2px solid var(--line);
+		border-bottom: none;
+	}
+	.num {
+		text-align: right;
+		font-family: var(--mono);
+		white-space: nowrap;
+	}
+	.steps {
+		display: grid;
+		gap: 1.5rem;
+	}
+	.step {
+		border: 2px solid var(--line);
+		border-radius: var(--r-panel);
+		padding: 1.35rem;
+		box-shadow: var(--lift);
+		background: var(--page);
+	}
+	.step-head {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 0.65rem;
+	}
+	.step-head h3 {
+		margin: 0;
+	}
+	.step-num {
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: var(--accent);
+		color: var(--on-fill);
+		font-family: var(--mono);
+		font-weight: 700;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+	code {
+		font-family: var(--mono);
+		font-size: 0.88em;
+	}
+	.foot {
+		margin-top: 3.5rem;
+		padding-top: 1.5rem;
+		border-top: 2px solid var(--line);
+		font-size: 0.9rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+</style>

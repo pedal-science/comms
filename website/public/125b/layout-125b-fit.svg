@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="815" height="710" viewBox="0 0 815 710" font-family="Helvetica, Arial, sans-serif">
+<rect width="815" height="710" fill="#fff"/>
+<text x="30" y="22" font-size="14" font-weight="bold" fill="#111">Modular M1 fit in DaierTek 125B / Hammond 1590N1 (Pi Zero 2 W + zero-125b-hat) (60 x 116 x 35 mm inside)</text>
+<text x="30" y="38" font-size="11" fill="#444">Pi Zero 2 W (West, 30x65) + WM8960 (East upside-down, 25.4x40.6)  |  zero-125b-hat (57x65 mm) + 5 pots + 2 toggles + top-mounted jacks</text>
+<rect x="30" y="50" width="300" height="580" rx="7" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="30" y="50" width="36" height="36" fill="#d9d5c8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="294" y="50" width="36" height="36" fill="#d9d5c8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="30" y="594" width="36" height="36" fill="#d9d5c8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="294" y="594" width="36" height="36" fill="#d9d5c8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="195.5" y="180" width="127" height="203.2" fill="#e8a8a8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="157.5" y="187.5" width="25.5" height="255" fill="#8ab4e8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="37.5" y="152.5" width="285" height="325" fill="#b9d6f2" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="45" y="160" width="270" height="177.5" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="145" y="340" width="70" height="70" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="45" y="412.5" width="270" height="57.5" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="77.5" y="342.5" width="65" height="65" fill="#d6e6f7" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="217.5" y="342.5" width="65" height="65" fill="#d6e6f7" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="37.5" y="152.5" width="150" height="325" fill="#c9c4ee" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="37.5" y="175" width="72.5" height="250" fill="#b4ade8" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="157.5" y="187.5" width="25.5" height="255" fill="#9e96df" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="66.5" y="50" width="77" height="95" fill="#6cc9a6" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="216.5" y="50" width="77" height="95" fill="#6cc9a6" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="152.5" y="50" width="55" height="70" fill="#7fb2e5" stroke="#444" stroke-width="0.65" fill-opacity="0.78"/>
+<rect x="147.5" y="507.5" width="65" height="65" fill="#e8e4d6" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="87.5" y="345" width="45" height="60" fill="#f2cf91" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="227.5" y="345" width="45" height="60" fill="#f2cf91" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="165" y="430" width="30" height="30" fill="#f7b2a8" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="77.5" y="132.5" width="55" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="227.5" y="132.5" width="55" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="57.5" y="247.5" width="55" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="152.5" y="247.5" width="55" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<rect x="247.5" y="247.5" width="55" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" stroke-dasharray="5 3" fill-opacity="0.28"/>
+<text x="105" y="97.5" font-size="10" text-anchor="middle" fill="#111">OUT</text>
+<text x="180" y="87.5" font-size="10" text-anchor="middle" fill="#111">9V</text>
+<text x="255" y="97.5" font-size="10" text-anchor="middle" fill="#111">IN</text>
+<text x="105" y="160" font-size="10" text-anchor="middle" fill="#111">GAIN</text>
+<text x="255" y="160" font-size="10" text-anchor="middle" fill="#111">LEVEL</text>
+<text x="85" y="275" font-size="10" text-anchor="middle" fill="#111">BASS</text>
+<text x="180" y="275" font-size="10" text-anchor="middle" fill="#111">MID</text>
+<text x="275" y="275" font-size="10" text-anchor="middle" fill="#111">TREB</text>
+<text x="110" y="375" font-size="10" text-anchor="middle" fill="#111">GATE</text>
+<text x="250" y="375" font-size="10" text-anchor="middle" fill="#111">TB/BUF</text>
+<text x="180" y="445" font-size="10" text-anchor="middle" fill="#111">LED</text>
+<text x="180" y="540" font-size="10" text-anchor="middle" fill="#111">FS</text>
+<text x="112.5" y="315" font-size="10" text-anchor="middle" fill="#111">Pi Zero 2 W</text>
+<text x="259" y="225" font-size="10" text-anchor="middle" fill="#111">WM8960</text>
+<text x="380" y="42" font-size="11" font-weight="bold" fill="#222">Section x=16 (Pi + Gain + Gate)</text>
+<rect x="380" y="50" width="175" height="580" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="380" y="644" font-size="10" fill="#333">base</text>
+<text x="555" y="644" font-size="10" text-anchor="end" fill="#333">face</text>
+<rect x="390" y="152.5" width="7.5" height="325" fill="#c9c4ee" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="397.5" y="175" width="17" height="250" fill="#b4ade8" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="452.5" y="152.5" width="8" height="325" fill="#b9d6f2" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="460.5" y="160" width="40" height="177.5" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="460.5" y="412.5" width="32" height="57.5" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="460.5" y="342.5" width="10" height="65" fill="#d6e6f7" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="409" y="50" width="77" height="95" fill="#6cc9a6" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="517.5" y="132.5" width="37.5" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="517.5" y="247.5" width="37.5" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="482.5" y="345" width="72.5" height="60" fill="#f2cf91" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<line x1="110" y1="44" x2="110" y2="636" stroke="#b33" stroke-width="0.8" stroke-dasharray="7 4"/>
+<text x="600" y="42" font-size="11" font-weight="bold" fill="#222">Section x=45 (WM8960 + Level + TB/BUF)</text>
+<rect x="600" y="50" width="175" height="580" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="600" y="644" font-size="10" fill="#333">base</text>
+<text x="775" y="644" font-size="10" text-anchor="end" fill="#333">face</text>
+<rect x="607" y="180" width="65.5" height="203.2" fill="#e8a8a8" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="672.5" y="152.5" width="8" height="325" fill="#b9d6f2" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="680.5" y="160" width="40" height="177.5" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="680.5" y="412.5" width="32" height="57.5" fill="#9dc4eb" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="680.5" y="342.5" width="10" height="65" fill="#d6e6f7" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="629" y="50" width="77" height="95" fill="#6cc9a6" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="737.5" y="132.5" width="37.5" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="737.5" y="247.5" width="37.5" height="55" fill="#f6dfb4" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<rect x="702.5" y="345" width="72.5" height="60" fill="#f2cf91" stroke="#444" stroke-width="0.65" fill-opacity="0.82"/>
+<line x1="255" y1="44" x2="255" y2="636" stroke="#b33" stroke-width="0.8" stroke-dasharray="7 4"/>
+<text x="30" y="674" font-size="11" fill="#555">0 collisions in DaierTek 125B / Hammond 1590N1 (60 x 116 x 35 mm inside): >=3.4 mm pot air gap, >=2.4 mm toggle clearance.</text>
+</svg>

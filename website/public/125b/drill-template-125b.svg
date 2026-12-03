@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="148mm" viewBox="0 0 180 148" font-family="Helvetica, Arial, sans-serif">
+  <rect width="180" height="148" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="10" y="9" font-size="4.4" font-weight="bold" fill="#111">DaierTek 125B / Hammond 1590N1 — 1:1 Drill Template (zero-125b-hat)</text>
+  <text x="10" y="14" font-size="2.7" fill="#555">Print at 100% scale (no fit-to-page). Verify the 50 mm scale bar with a ruler before centre-punching.</text>
+
+  <!-- TOP FACE: 66.0 x 122.0 mm, origin at (12, 20). Inside coords (x_in, y_in) -> (12 + 3 + x_in, 20 + 3 + y_in) -->
+  <g id="top-face" transform="translate(12, 20)">
+    <rect x="0" y="0" width="66" height="122" rx="4.8" fill="none" stroke="#111" stroke-width="0.45"/>
+    <rect x="3" y="3" width="60" height="116" rx="2.5" fill="none" stroke="#aaa" stroke-width="0.25" stroke-dasharray="2 1.5"/>
+    <text x="33" y="-2.2" font-size="3.0" font-weight="bold" text-anchor="middle" fill="#111">TOP FACE (66.0 × 122.0 mm)</text>
+    <text x="33" y="125.5" font-size="2.4" text-anchor="middle" fill="#666">SOUTH (player / footswitch end)</text>
+
+    <!-- Centreline -->
+    <line x1="33" y1="0" x2="33" y2="122" stroke="#ddd" stroke-width="0.2" stroke-dasharray="3 2"/>
+
+    <!-- Row 1 Pots: y_in = 22 (Y = 25), x_in = 15, 45 (X = 18, 48), Ø 7.3 mm -->
+    <g stroke="#c43b00" stroke-width="0.3" fill="none">
+      <circle cx="18" cy="25" r="3.65"/>
+      <line x1="13" y1="25" x2="23" y2="25"/><line x1="18" y1="20" x2="18" y2="30"/>
+      <circle cx="48" cy="25" r="3.65"/>
+      <line x1="43" y1="25" x2="53" y2="25"/><line x1="48" y1="20" x2="48" y2="30"/>
+    </g>
+    <text x="18" y="32.5" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#111">GAIN</text>
+    <text x="18" y="35.3" font-size="2.0" text-anchor="middle" fill="#666">Ø7.3 (18, 25)</text>
+    <text x="48" y="32.5" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#111">LEVEL</text>
+    <text x="48" y="35.3" font-size="2.0" text-anchor="middle" fill="#666">Ø7.3 (48, 25)</text>
+
+    <!-- Row 2 Pots: y_in = 45 (Y = 48), x_in = 11, 30, 49 (X = 14, 33, 52), Ø 7.3 mm -->
+    <g stroke="#c43b00" stroke-width="0.3" fill="none">
+      <circle cx="14" cy="48" r="3.65"/>
+      <line x1="9" y1="48" x2="19" y2="48"/><line x1="14" y1="43" x2="14" y2="53"/>
+      <circle cx="33" cy="48" r="3.65"/>
+      <line x1="28" y1="48" x2="38" y2="48"/><line x1="33" y1="43" x2="33" y2="53"/>
+      <circle cx="52" cy="48" r="3.65"/>
+      <line x1="47" y1="48" x2="57" y2="48"/><line x1="52" y1="43" x2="52" y2="53"/>
+    </g>
+    <text x="14" y="55.5" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#111">BASS</text>
+    <text x="14" y="58.2" font-size="1.9" text-anchor="middle" fill="#666">Ø7.3 (14,48)</text>
+    <text x="33" y="55.5" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#111">MID</text>
+    <text x="33" y="58.2" font-size="1.9" text-anchor="middle" fill="#666">Ø7.3 (33,48)</text>
+    <text x="52" y="55.5" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#111">TREB</text>
+    <text x="52" y="58.2" font-size="1.9" text-anchor="middle" fill="#666">Ø7.3 (52,48)</text>
+
+    <!-- Row 3 Mini Toggles: y_in = 65 (Y = 68), x_in = 16, 44 (X = 19, 47), Ø 6.5 mm -->
+    <g stroke="#1b5eb8" stroke-width="0.3" fill="none">
+      <circle cx="19" cy="68" r="3.25"/>
+      <line x1="14.5" y1="68" x2="23.5" y2="68"/><line x1="19" y1="63.5" x2="19" y2="72.5"/>
+      <circle cx="47" cy="68" r="3.25"/>
+      <line x1="42.5" y1="68" x2="51.5" y2="68"/><line x1="47" y1="63.5" x2="47" y2="72.5"/>
+    </g>
+    <text x="19" y="75" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#111">GATE</text>
+    <text x="19" y="77.7" font-size="1.9" text-anchor="middle" fill="#666">Ø6.5 (19, 68)</text>
+    <text x="47" y="75" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#111">TB / BUF</text>
+    <text x="47" y="77.7" font-size="1.9" text-anchor="middle" fill="#666">Ø6.5 (47, 68)</text>
+
+    <!-- Row 4 LED: y_in = 79 (Y = 82), x_in = 30 (X = 33), Ø 6.5 mm (for 5mm bezel) -->
+    <g stroke="#0d7a4f" stroke-width="0.3" fill="none">
+      <circle cx="33" cy="82" r="3.25"/>
+      <line x1="28.5" y1="82" x2="37.5" y2="82"/><line x1="33" y1="77.5" x2="33" y2="86.5"/>
+    </g>
+    <text x="33" y="89" font-size="2.2" font-weight="bold" text-anchor="middle" fill="#111">ON LED Ø6.5 (33, 82)</text>
+
+    <!-- Row 5 Footswitch: y_in = 98 (Y = 101), x_in = 30 (X = 33), Ø 12.2 mm -->
+    <g stroke="#111" stroke-width="0.35" fill="none">
+      <circle cx="33" cy="101" r="6.1"/>
+      <line x1="24" y1="101" x2="42" y2="101"/><line x1="33" y1="92" x2="33" y2="110"/>
+    </g>
+    <text x="33" y="111.5" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#111">FOOTSWITCH</text>
+    <text x="33" y="114.3" font-size="2.0" text-anchor="middle" fill="#666">Ø12.2 (33, 101)</text>
+  </g>
+
+  <!-- NORTH WALL (top-mounted jacks): 66.0 x 39.5 mm, placed at (96, 20). Top edge = top face outside (Z = 39.5), bottom edge = base lid (Z = 0) -->
+  <!-- Inside z_in -> Z_from_bottom = 2.0 + z_in -> Y_from_top = 39.5 - (2.0 + z_in) = 37.5 - z_in -->
+  <g id="north-wall" transform="translate(96, 20)">
+    <rect x="0" y="0" width="66" height="39.5" rx="2.0" fill="none" stroke="#111" stroke-width="0.45"/>
+    <line x1="0" y1="2.5" x2="66" y2="2.5" stroke="#aaa" stroke-width="0.2" stroke-dasharray="2 1.5"/>
+    <line x1="0" y1="37.5" x2="66" y2="37.5" stroke="#aaa" stroke-width="0.2" stroke-dasharray="2 1.5"/>
+    <text x="33" y="-2.2" font-size="3.0" font-weight="bold" text-anchor="middle" fill="#111">NORTH WALL (66.0 × 39.5 mm)</text>
+    <text x="33" y="43.5" font-size="2.2" text-anchor="middle" fill="#666">View from outside rear (top edge = top panel, bottom = base lid)</text>
+
+    <!-- When looking from OUTSIDE rear wall, Left is IN (x_in=45 -> X=18), Centre is 9V (X=33), Right is OUT (x_in=15 -> X=48) -->
+    <!-- IN: z_in = 13.5 -> Y_from_top = 37.5 - 13.5 = 24.0 mm, Ø 11.3 mm -->
+    <g stroke="#0d7a4f" stroke-width="0.35" fill="none">
+      <circle cx="18" cy="24.0" r="5.65"/>
+      <line x1="10" y1="24.0" x2="26" y2="24.0"/><line x1="18" y1="16.0" x2="18" y2="32.0"/>
+      <circle cx="48" cy="24.0" r="5.65"/>
+      <line x1="40" y1="24.0" x2="56" y2="24.0"/><line x1="48" y1="16.0" x2="48" y2="32.0"/>
+    </g>
+    <!-- 9V DC: z_in = 22.0 -> Y_from_top = 37.5 - 22.0 = 15.5 mm, Ø 12.2 mm -->
+    <g stroke="#1b5eb8" stroke-width="0.35" fill="none">
+      <circle cx="33" cy="15.5" r="6.1"/>
+      <line x1="25" y1="15.5" x2="41" y2="15.5"/><line x1="33" y1="7.5" x2="33" y2="23.5"/>
+    </g>
+    <text x="18" y="34.8" font-size="2.2" font-weight="bold" text-anchor="middle" fill="#111">IN Ø11.3</text>
+    <text x="33" y="7.0" font-size="2.2" font-weight="bold" text-anchor="middle" fill="#111">9V DC Ø12.2</text>
+    <text x="48" y="34.8" font-size="2.2" font-weight="bold" text-anchor="middle" fill="#111">OUT Ø11.3</text>
+  </g>
+
+  <!-- Hole Legend & Coordinates Table -->
+  <g transform="translate(96, 74)">
+    <text x="0" y="0" font-size="3.0" font-weight="bold" fill="#111">Drill Bit Summary</text>
+    <text x="0" y="5.5" font-size="2.4" fill="#333">• 5× 9 mm Alpha pots: Ø 7.3 mm (9/32 in)</text>
+    <text x="0" y="10.0" font-size="2.4" fill="#333">• 2× Mini SPDT toggles: Ø 6.5 mm (1/4 in)</text>
+    <text x="0" y="14.5" font-size="2.4" fill="#333">• 1× 5 mm LED clip bezel: Ø 6.5 mm</text>
+    <text x="0" y="19.0" font-size="2.4" fill="#333">• 1× Soft-touch footswitch: Ø 12.2 mm</text>
+    <text x="0" y="23.5" font-size="2.4" fill="#333">• 2× 1/4 in TS audio jacks: Ø 11.3 mm</text>
+    <text x="0" y="28.0" font-size="2.4" fill="#333">• 1× 2.1 mm 9V DC barrel jack: Ø 12.2 mm</text>
+    <text x="0" y="34.0" font-size="2.2" fill="#555">Coordinates in (X, Y) mm measured from</text>
+    <text x="0" y="37.5" font-size="2.2" fill="#555">the top-left outside corner of each face.</text>
+    <text x="0" y="41.5" font-size="2.2" fill="#555">North wall Y measured down from top face:</text>
+    <text x="0" y="45.0" font-size="2.2" fill="#555">IN/OUT = 24.0 mm, 9V DC = 15.5 mm.</text>
+  </g>
+
+  <!-- 50 mm Scale Verification Bar -->
+  <g transform="translate(96, 130)">
+    <text x="0" y="-2.2" font-size="2.5" font-weight="bold" fill="#111">50.0 mm Print Scale Check</text>
+    <rect x="0" y="0" width="50" height="4" fill="none" stroke="#111" stroke-width="0.4"/>
+    <rect x="0" y="0" width="10" height="4" fill="#111"/>
+    <rect x="20" y="0" width="10" height="4" fill="#111"/>
+    <rect x="40" y="0" width="10" height="4" fill="#111"/>
+    <text x="0" y="7.5" font-size="2.2" fill="#111">0</text>
+    <text x="25" y="7.5" font-size="2.2" text-anchor="middle" fill="#111">25 mm</text>
+    <text x="50" y="7.5" font-size="2.2" text-anchor="end" fill="#111">50 mm</text>
+  </g>
+</svg>
