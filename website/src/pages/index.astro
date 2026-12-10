@@ -34,17 +34,17 @@ const repos = [
 ---
 <Base
 	title="pedal.science · Modular open hardware & software for guitar pedals"
-	description="A modular set of open-source hardware designs and real-time software for building neural amp and effects pedals on a Raspberry Pi: Size S (125B), Size M (1590DD) and Size L (7-inch+ floorboard)."
+	description="A modular set of open-source hardware designs and real-time software for building guitar effects pedals"
 >
 	<div class="layout">
 		<header class="sidebar">
 			<div class="sidebar-inner">
 				<p class="title" aria-label="pedal.science"><span>pedal</span><span class="mark">.science</span></p>
-				<p class="tagline">Modular open hardware &amp; software for building guitar effects pedals</p>
+				<p class="tagline">Modular open hardware &amp; software for building guitar pedals</p>
 				<p class="info">
 					<span>Software under MIT, hardware under <span class="nowrap">CERN-OHL-P</span>,</span>
 					<span>this site under <span class="nowrap">CC BY 4.0</span>.</span>
-					<span>Made by <a href="mailto:rik@hemsley.cc">Rik Hemsley</a>.</span>
+					<span>Made with 🤨 by <a href="mailto:rik@hemsley.cc">Rik Hemsley</a>.</span>
 				</p>
 				<a class="button gh" href="https://github.com/pedal-science/">
 					<svg viewBox="0 0 128 128" width="24" height="24" aria-hidden="true">
@@ -69,70 +69,19 @@ const repos = [
 				<section id="overview" class="hero" aria-label="Overview">
 					<h1>Modular hardware &amp; software for <em class="mark">building</em> guitar pedals.</h1>
 					<ul class="lede">
-						<li>Reusable open circuit boards, enclosures and real-time Linux software</li>
-						<li>Optimised Neural Amp Models (NAM) and IRs for guitar, bass and vocals</li>
-						<li>Three reference builds - <a href="#build-s">S</a>, <a href="#build-m">M</a> and <a href="#build-l">L</a> - or combine the modules your own way</li>
+						<li>Reusable open circuit boards, enclosures and real-time software</li>
+						<li>For guitar, bass and vocals</li>
 					</ul>
-					<figure>
-						<div class="video">
-							<iframe
-								src="https://www.youtube-nocookie.com/embed/6a3qrW5Ypbg?playsinline=1"
-								title="Video: pedal prototype plays"
-								allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-								referrerpolicy="strict-origin-when-cross-origin"
-								allowfullscreen
-							></iframe>
-						</div>
-						<figcaption>Early prototype playing through the real-time namchain engine, recorded directly at the jack.</figcaption>
-					</figure>
-				</section>
-
-				<section aria-labelledby="designs">
-					<h2 id="designs">Three reference designs: S, M and L</h2>
-					<PedalShowcase />
 				</section>
 
 				<section aria-labelledby="software">
-					<h2 id="software">Shared software &amp; features</h2>
-					<p class="sec-intro">
-						Every build runs the same real-time audio engine (<code>namchain</code>) on a tuned Linux
-						kernel (<code>rtpi</code>). Edit rigs from a Mac, iPhone or iPad with <code>ljoss</code>,
-						or straight on the pedal’s own screen with <code>rigpa</code>.
-					</p>
+					<h2 id="software">Software</h2>
 					<ul class="features">
 						{features.map((f) => <li>{f}</li>)}
 					</ul>
-					<figure>
-						<img
-							src="/shots/ljoss-rig.png"
-							width="2360"
-							height="1640"
-							loading="lazy"
-							alt="ljoss, the companion app: the rig library lists five rigs, and the active rig’s chain runs from Input through Low Cut, Tilt EQ, Tape Echo and High Cut, with a level meter on every block."
-						/>
-						<figcaption>ljoss: edit rigs, swap NAM captures and IRs and watch live level meters from a Mac, iPhone or iPad.</figcaption>
-					</figure>
-					<figure>
-						<div class="video">
-							<iframe
-								src="https://www.youtube-nocookie.com/embed/1e_F8aCT63Q?playsinline=1"
-								title="Video: pedal prototype tunes"
-								loading="lazy"
-								allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-								referrerpolicy="strict-origin-when-cross-origin"
-								allowfullscreen
-							></iframe>
-						</div>
-						<figcaption>Prototype running live on the bench while tuning rigs.</figcaption>
-					</figure>
-				</section>
 
 				<section aria-labelledby="sources">
 					<h2 id="sources">Sources &amp; guides</h2>
-					<p class="sec-intro">
-						Everything is published openly - KiCad circuit boards, 3D enclosure models, real-time C++
-						DSP, kernel builds and companion apps.
-					</p>
 					<ul class="repos">
 						{repos.map((r) => (
 							<li>
