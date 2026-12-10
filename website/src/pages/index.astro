@@ -79,16 +79,19 @@ const repos = [
 					<ul class="features">
 						{features.map((f) => <li>{f}</li>)}
 					</ul>
+        </section>
 
 				<section aria-labelledby="sources">
 					<h2 id="sources">Sources &amp; guides</h2>
 					<ul class="repos">
-						{repos.map((r) => (
-							<li>
-								<a href={gh(r.name)}>{r.name}</a>
-								<span>{r.what}</span>
-							</li>
-						))}
+            {
+              repos.map((r) => (
+                <li>
+                  <a href={gh(r.name)}>{r.name}</a>
+                  <span>{r.what}</span>
+                </li>
+                ))
+             }
 					</ul>
 				</section>
 			</main>
