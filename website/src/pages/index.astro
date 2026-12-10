@@ -1,86 +1,46 @@
 ---
-// The overview page: website/outline.md, "The overview page". Every claim here is a row in
-// ../docs/claims.md, worded as that register's "Public wording" column.
+// The overview page for pedal.science: a modular set of open hardware designs and real-time
+// software for building guitar effects pedals, anchored around three reference builds (S, M and L).
+// Every performance claim follows ../docs/claims.md.
 import Base from '../layouts/Base.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
+import PedalShowcase from '../components/PedalShowcase.astro';
 
 const gh = (repo: string) => `https://github.com/pedal-science/${repo}`;
 
 const features = [
 	'8 NAM A2 Full simultaneously on a Pi 5',
 	'Extremely low latency switching, no glitches',
-	'Companion app',
-	'Open source, open designs, choose your own parts'
-];
-
-// The hardware table. A component with more than one example lists each as its own option, shown
-// on its own sub-row beside the shared name and description.
-const parts = [
-	{
-		name: 'Core',
-		desc: 'The processing unit. Its job is to handle the effects. It doesn’t need much RAM, but it does need a little processing power.',
-		options: [
-			{ example: 'Raspberry Pi 5 with 1GB RAM', gbp: 43 },
-			{ example: 'Raspberry Pi Zero 2 W', gbp: 14 },
-		],
-	},
-	{
-		name: 'Codec',
-		desc: 'The bridge between digital and analogue audio. It needs to support at least one input and one output, 24bit 48kHz.',
-		options: [{ example: 'A WM8960-based breakout board', gbp: 8 }],
-	},
-	{
-		name: 'Analogue input and output',
-		desc: 'Sockets, wires, basic circuits',
-		options: [{ example: 'Various small parts', gbp: 20 }],
-	},
-	{
-		name: 'Control',
-		desc: 'The interface with hardware controls, plus some buttons, dials, switches.',
-		options: [{ example: 'Raspberry Pi Pico and your choice of controls', gbp: 20 }],
-	},
-	{
-		name: 'Screen',
-		optional: true,
-		desc: 'Touchscreen for direct control (or you can use the app), or something more basic if you don’t want to edit on the pedal itself.',
-		options: [
-			{ example: '8.8″ wide touchscreen', gbp: 55 },
-			{ example: '4.3″ QLED', gbp: 40 },
-			{ example: '2.4″ LCD', gbp: 8 },
-		],
-	},
-	{
-		name: 'Case',
-		desc: 'The bigger, the more space for a fancy screen, lots of footswitches and lots of connection options. The first prototype has ridiculous power thanks to a Raspberry Pi 5, three footswitches, a 4.3″ screen, room for guitar + mic inputs, stereo output and MIDI',
-		options: [{ example: 'Hammond 1590DD', gbp: 24 }],
-	},
+	'Companion app (ljoss) & touchscreen UI (rigpa)',
+	'Open source, open designs, choose your own parts',
 ];
 
 const sections = [
 	{ id: 'overview', label: 'Overview' },
-	{ id: 'features', label: 'Features' },
-	{ id: 'hardware', label: 'Hardware' },
+	{ id: 'designs', label: 'S · M · L' },
+	{ id: 'software', label: 'Software' },
 	{ id: 'sources', label: 'Sources' },
 ];
 
 const repos = [
-	{ name: 'pedal.project', what: 'Hardware design, schematics, the plan, Pico firmware' },
-	{ name: 'namchain', what: 'The real-time engine that runs the rigs' },
-	{ name: 'ljoss', what: 'A rig design and live control app, for Mac, iPhone and iPad' },
-	{ name: 'rigpa', what: 'The pedal’s own touchscreen UI' },
-	{ name: 'rtpi', what: 'The configuration and deployment manager for the real-time Linux kernel' },
-	{ name: 'NAMBench', what: 'NAM and IR optimisation research and benchmarks' },
+	{ name: 'pedal-codec', what: 'Custom KiCad circuit boards: 125B HAT (S) and modular-pi + modular-audio (M & L)' },
+	{ name: 'pedal.project', what: 'System architecture, enclosure models, schematics, the plan and firmware' },
+	{ name: 'namchain', what: 'The real-time audio engine that runs the rigs' },
+	{ name: 'ljoss', what: 'A rig design and live control app for Mac, iPhone and iPad' },
+	{ name: 'rigpa', what: 'The pedal’s own on-device touchscreen UI' },
+	{ name: 'rtpi', what: 'Configuration and deployment manager for the real-time Linux kernel' },
+	{ name: 'NAMBench', what: 'NAM and IR optimisation research and Raspberry Pi benchmarks' },
 ];
 ---
 <Base
-	title="pedal.science"
-	description="An open-source, open-design effects unit for guitar, bass and vocals: neural amp models, IRs and seamless rig switching on a Raspberry Pi."
+	title="pedal.science · Modular open hardware & software for guitar pedals"
+	description="A modular set of open-source hardware designs and real-time software for building neural amp and effects pedals on a Raspberry Pi: Size S (125B), Size M (1590DD) and Size L (7-inch+ floorboard)."
 >
 	<div class="layout">
 		<header class="sidebar">
 			<div class="sidebar-inner">
 				<p class="title" aria-label="pedal.science"><span>pedal</span><span class="mark">.science</span></p>
-				<p class="tagline">An open-source effects unit for guitar, bass and vocals</p>
+				<p class="tagline">Modular open hardware &amp; software for building guitar effects pedals</p>
 				<p class="info">
 					<span>Software under MIT, hardware under <span class="nowrap">CERN-OHL-P</span>,</span>
 					<span>this site under <span class="nowrap">CC BY 4.0</span>.</span>
@@ -107,11 +67,11 @@ const repos = [
 		<div class="content">
 			<main>
 				<section id="overview" class="hero" aria-label="Overview">
-					<h1>An effects unit <em class="mark">you</em> can build.</h1>
+					<h1>Modular hardware &amp; software for <em class="mark">building</em> guitar pedals.</h1>
 					<ul class="lede">
-						<li>For guitar, bass and vocals</li>
-						<li>Optimised Neural Amp Models (NAM) and IRs</li>
-						<li>Open source code and designs</li>
+						<li>Reusable open circuit boards, enclosures and real-time Linux software</li>
+						<li>Optimised Neural Amp Models (NAM) and IRs for guitar, bass and vocals</li>
+						<li>Three reference builds - <a href="#build-s">S</a>, <a href="#build-m">M</a> and <a href="#build-l">L</a> - or combine the modules your own way</li>
 					</ul>
 					<figure>
 						<div class="video">
@@ -123,11 +83,22 @@ const repos = [
 								allowfullscreen
 							></iframe>
 						</div>
+						<figcaption>Early prototype playing through the real-time namchain engine, recorded directly at the jack.</figcaption>
 					</figure>
 				</section>
 
-				<section aria-labelledby="features">
-					<h2 id="features">Features</h2>
+				<section aria-labelledby="designs">
+					<h2 id="designs">Three reference designs: S, M and L</h2>
+					<PedalShowcase />
+				</section>
+
+				<section aria-labelledby="software">
+					<h2 id="software">Shared software &amp; features</h2>
+					<p class="sec-intro">
+						Every build runs the same real-time audio engine (<code>namchain</code>) on a tuned Linux
+						kernel (<code>rtpi</code>). Edit rigs from a Mac, iPhone or iPad with <code>ljoss</code>,
+						or straight on the pedal’s own screen with <code>rigpa</code>.
+					</p>
 					<ul class="features">
 						{features.map((f) => <li>{f}</li>)}
 					</ul>
@@ -139,47 +110,8 @@ const repos = [
 							loading="lazy"
 							alt="ljoss, the companion app: the rig library lists five rigs, and the active rig’s chain runs from Input through Low Cut, Tilt EQ, Tape Echo and High Cut, with a level meter on every block."
 						/>
+						<figcaption>ljoss: edit rigs, swap NAM captures and IRs and watch live level meters from a Mac, iPhone or iPad.</figcaption>
 					</figure>
-				</section>
-
-				<section aria-labelledby="hardware">
-					<h2 id="hardware">Hardware</h2>
-					<div class="parts-wrap">
-						<table class="parts">
-							<colgroup>
-								<col class="col-name" />
-								<col />
-								<col class="col-example" />
-								<col class="col-price" />
-							</colgroup>
-							<caption>Prices are approximate.</caption>
-							<thead>
-								<tr>
-									<th scope="col">Component</th>
-									<th scope="col">Description</th>
-									<th scope="col">Example</th>
-									<th scope="col" class="num">Price</th>
-								</tr>
-							</thead>
-							{parts.map((p) => (
-								<tbody>
-									{p.options.map((o, i) => (
-										<tr class:list={[{ alt: i > 0 }]}>
-											{i === 0 && (
-												<th scope="rowgroup" rowspan={p.options.length} class="name">
-													{p.name}
-													{p.optional && <span class="tag">optional</span>}
-												</th>
-											)}
-											{i === 0 && <td rowspan={p.options.length} class="desc">{p.desc}</td>}
-											<td class="example">{o.example}</td>
-											<td class="num price">£{o.gbp}</td>
-										</tr>
-									))}
-								</tbody>
-							))}
-						</table>
-					</div>
 					<figure>
 						<div class="video">
 							<iframe
@@ -191,11 +123,16 @@ const repos = [
 								allowfullscreen
 							></iframe>
 						</div>
+						<figcaption>Prototype running live on the bench while tuning rigs.</figcaption>
 					</figure>
 				</section>
 
 				<section aria-labelledby="sources">
-					<h2 id="sources">Sources</h2>
+					<h2 id="sources">Sources &amp; guides</h2>
+					<p class="sec-intro">
+						Everything is published openly - KiCad circuit boards, 3D enclosure models, real-time C++
+						DSP, kernel builds and companion apps.
+					</p>
 					<ul class="repos">
 						{repos.map((r) => (
 							<li>
@@ -203,6 +140,10 @@ const repos = [
 								<span>{r.what}</span>
 							</li>
 						))}
+						<li>
+							<a href="/build-125b">build-125b</a>
+							<span>Illustrated step-by-step build guide, BOMs and 1:1 drill template for Size S</span>
+						</li>
 					</ul>
 				</section>
 			</main>
@@ -223,7 +164,7 @@ const repos = [
 				for (const [key, a] of links) a.toggleAttribute('aria-current', key === id);
 			}
 		},
-		{ rootMargin: '-45% 0px -50% 0px' },
+		{ rootMargin: '-35% 0px -55% 0px' },
 	);
 	links.get('overview')?.toggleAttribute('aria-current', true);
 	document.querySelectorAll('main section').forEach((s) => observer.observe(s));
@@ -267,7 +208,7 @@ const repos = [
 		font-size: 1.25rem;
 		line-height: 1.2;
 		margin: 0 0 12px;
-		max-width: 22ch;
+		max-width: 24ch;
 	}
 	.info {
 		font-family: var(--mono);
@@ -297,7 +238,7 @@ const repos = [
 	.tabs {
 		position: sticky;
 		top: 0;
-		z-index: 5;
+		z-index: 15;
 		background: var(--sidebar);
 		border-bottom: 4px solid var(--line);
 		overflow-x: auto;
@@ -355,7 +296,7 @@ const repos = [
 			margin-bottom: 24px;
 		}
 		.tagline {
-			font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+			font-size: clamp(1.125rem, 1.45vw, 1.45rem);
 		}
 		.gh {
 			margin-top: auto;
@@ -396,35 +337,50 @@ const repos = [
 		container-type: inline-size;
 	}
 	section {
-		margin-block: 0 80px;
+		margin-block: 0 88px;
 	}
 	h2 {
 		font-size: clamp(2rem, 3.4vw, 2.75rem);
-		margin: 0 0 24px;
+		margin: 0 0 20px;
 		scroll-margin-top: 64px;
+	}
+	.sec-intro {
+		margin: 0 0 28px;
+		max-width: 62ch;
+		font-size: 1.0625rem;
+	}
+	.sec-intro code {
+		font-family: var(--mono);
+		font-size: 0.9em;
+		padding: 1px 6px;
+		border-radius: 6px;
+		background: var(--raised);
 	}
 
 	.hero {
 		scroll-margin-top: 64px;
 	}
 	.hero h1 {
-		font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+		font-size: clamp(2.35rem, 5vw, 4.1rem);
 		letter-spacing: -0.02em;
-		max-width: 16ch;
+		max-width: 18ch;
 		margin: 0 0 24px;
 	}
 	.lede {
-		font-size: 1.25rem;
-		max-width: 52ch;
+		font-size: 1.2rem;
+		max-width: 54ch;
 		margin: 0 0 32px;
 		padding-left: 24px;
+	}
+	.lede li + li {
+		margin-top: 6px;
 	}
 	.lede li::marker {
 		color: var(--accent-2);
 	}
 
 	figure {
-		margin: 40px 0 0;
+		margin: 36px 0 0;
 	}
 	figure img,
 	figure .video {
@@ -464,7 +420,7 @@ const repos = [
 		border: 4px solid var(--on-fill);
 		border-radius: var(--r-panel);
 		padding: 20px 28px;
-		font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+		font-size: clamp(1.2rem, 2.3vw, 1.55rem);
 		font-weight: 700;
 		line-height: 1.2;
 		text-wrap: balance;
@@ -477,157 +433,6 @@ const repos = [
 	}
 	.features li:nth-child(3n + 3) {
 		background: var(--panel);
-	}
-
-	.parts-wrap {
-		border: 4px solid var(--line);
-		border-radius: var(--r-panel);
-		background: var(--page);
-		overflow: hidden;
-	}
-	/* Set widths for the name, example and price; the description takes the rest. */
-	.parts {
-		width: 100%;
-		table-layout: fixed;
-		border-collapse: collapse;
-		font-size: 1rem;
-	}
-	.parts caption {
-		caption-side: bottom;
-		text-align: left;
-		font-family: var(--mono);
-		color: var(--muted);
-		font-size: 0.8125rem;
-		padding: 12px 16px;
-		border-top: 4px solid var(--line);
-	}
-	.parts thead th {
-		text-align: left;
-		font-family: var(--mono);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text);
-		background: var(--raised);
-		padding: 12px 16px;
-		border-bottom: 4px solid var(--line);
-	}
-	.parts td,
-	.parts tbody th {
-		text-align: left;
-		vertical-align: top;
-		padding: 16px;
-	}
-	.parts tbody + tbody {
-		border-top: 2px solid var(--rule);
-	}
-	.parts tbody {
-		transition: background-color 0.2s ease;
-	}
-	.parts tbody:hover {
-		background: var(--raised);
-	}
-	.parts tbody:hover .desc {
-		color: var(--text);
-	}
-	.parts tr.alt td {
-		border-top: 2px dashed var(--rule);
-	}
-	.parts tr.alt .example::before {
-		content: 'or ';
-		color: var(--muted);
-		font-style: italic;
-	}
-	.parts .col-name {
-		width: 22%;
-	}
-	.parts .col-example {
-		width: 28%;
-	}
-	.parts .col-price {
-		width: 10%;
-	}
-	.parts .name {
-		font-weight: 700;
-	}
-	.parts .desc {
-		color: var(--muted);
-	}
-	.parts .num {
-		text-align: right;
-		white-space: nowrap;
-	}
-	.parts .price {
-		font-family: var(--mono);
-		font-weight: 500;
-	}
-	.tag {
-		display: inline-block;
-		margin-left: 8px;
-		padding: 0 8px;
-		font-family: var(--mono);
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		color: var(--on-fill);
-		background: var(--accent-2);
-		border-radius: var(--r-pill);
-		vertical-align: 0.12em;
-	}
-	/* Where the content column is narrow (a phone, or beside the sidebar on a small laptop) each
-	   component becomes a card: name and description across the top, then one line per option with
-	   its price at the right. */
-	@container (max-width: 40rem) {
-		.parts colgroup {
-			display: none;
-		}
-		.parts thead {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-		}
-		.parts {
-			display: flex;
-			flex-direction: column;
-		}
-		.parts tbody {
-			display: block;
-			padding: 16px;
-		}
-		.parts tr {
-			display: grid;
-			grid-template-columns: 1fr auto;
-			column-gap: 16px;
-		}
-		.parts td,
-		.parts tbody th,
-		.parts .name,
-		.parts .example {
-			padding: 0;
-			width: auto;
-		}
-		.parts .name,
-		.parts .desc {
-			grid-column: 1 / -1;
-		}
-		.parts .name {
-			font-size: 1.125rem;
-		}
-		.parts .desc {
-			margin: 4px 0 12px;
-		}
-		.parts tr.alt td {
-			border-top: 0;
-			padding-top: 4px;
-		}
-		.parts caption {
-			display: block;
-			order: 1;
-		}
 	}
 
 	.repos {

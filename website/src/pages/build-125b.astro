@@ -35,12 +35,12 @@ const designBBom = [
 ---
 
 <Base
-	title="Build a Sub-$80 125B NAM Guitar Pedal — pedal.science"
-	description="Open 3D layout, KiCad 10 PCB designs (DIY through-hole and JLCPCB SMD), verified bills of materials, drill template and assembly guide for a Raspberry Pi Zero 2 W NAM pedal in a DaierTek 125B enclosure."
+	title="Size S (125B) Build Guide · pedal.science"
+	description="Open 3D layout, KiCad 10 PCB designs (custom JLCPCB SMD HAT and DIY through-hole), verified bills of materials, drill template and assembly guide for the Size S Raspberry Pi Zero 2 W NAM pedal in a 125B enclosure."
 >
 	<div class="wrap">
 		<header class="topbar">
-			<a class="brand" href="/">pedal.science</a>
+			<a class="brand" href="/#build-s">← pedal.science</a>
 			<nav class="pills" aria-label="Page sections">
 				<a href="#alternatives">Alternatives &amp; costs</a>
 				<a href="#parts">Parts gallery</a>
@@ -53,15 +53,15 @@ const designBBom = [
 
 		<section class="hero">
 			<div class="hero-copy">
-				<p class="eyebrow">Open Hardware Build Guide · DaierTek 125B / Hammond 1590N1</p>
-				<h1>A sub-$80 NAM guitar pedal in a standard 125B stompbox</h1>
+				<p class="eyebrow">Size S · Open Hardware Build Guide · DaierTek 125B / Hammond 1590N1</p>
+				<h1>Size S: a sub-$80 NAM guitar pedal in a standard 125B stompbox</h1>
 				<p class="lead">
-					A single-channel Neural Amp Modeler pedal built around a Raspberry Pi Zero 2 W and one
-					custom 57 × 65 mm audio-and-control HAT. It runs off a standard 9 V DC centre-negative
-					pedalboard supply (≥ 500 mA), gives you a 1 MΩ buffered guitar input, five panel knobs
-					read by the Pi, a noise gate switch, a true-bypass / buffered-bypass selector and a
-					soft-touch footswitch — with total parts under $70 for a one-off DIY build or under $56 in
-					batches of five.
+					The compact build in the pedal.science modular lineup: a Raspberry Pi Zero 2 W paired with
+					one custom 57 × 65 mm audio-and-control HAT inside a standard 125B enclosure. It runs off a
+					normal 9 V DC centre-negative pedalboard supply (≥ 500 mA), gives you a 1 MΩ buffered guitar
+					input, five panel knobs read by the Pi, a noise gate switch, a true-bypass / buffered-bypass
+					selector and a soft-touch footswitch - with total parts around £60 (~$56 – $78 depending on
+					batch size and PCB assembly option).
 				</p>
 				<div class="stat-row">
 					<div class="stat">
@@ -95,8 +95,8 @@ const designBBom = [
 				</figure>
 				<div class="hero-pair">
 					<figure class="card-img">
-						<img src="/125b/hero-125b-ghost.png" alt="Transparent ghost view showing zero-125b-hat above Pi Zero 2 W and WM8960 breakout" />
-						<figcaption>Ghost view: Pi Zero 2 W (West) and WM8960 breakout (East, upside-down) sit side-by-side underneath the HAT.</figcaption>
+						<img src="/125b/hero-125b-ghost.png" alt="Transparent ghost view showing the custom Design B SMD HAT mounted above the Raspberry Pi Zero 2 W" />
+						<figcaption>Ghost view: custom Design B SMD HAT (zero-125b-hat-smd) mounted directly above the Pi Zero 2 W inside the 125B shell.</figcaption>
 					</figure>
 					<figure class="card-img">
 						<img src="/125b/hero-family.png" alt="Three-pedal family lineup comparing 1590DD, 1590BB2 and 125B enclosures" />
@@ -172,35 +172,36 @@ const designBBom = [
 		<section id="parts" class="sec">
 			<h2>Parts gallery and exploded stack</h2>
 			<p class="intro">
-				Every major sub-assembly that goes inside the DaierTek 125B. Putting the Pi Zero 2 W (West)
-				and WM8960 breakout (East) side-by-side underneath the HAT leaves 3.4 mm of clear air below
-				the five shallow 9 mm pots and keeps the soft-touch footswitch completely clear in the
-				South bay.
+				Every major sub-assembly that goes inside the DaierTek 125B. With the integrated Design B
+				custom SMD HAT, everything stacks into just two boards (Pi Zero 2 W below, custom HAT above)
+				with 3.4 mm of clear air beneath the five shallow 9 mm pots and full clearance for the
+				soft-touch footswitch in the South bay. (If you build the hand-solderable Design A option, an
+				upside-down WM8960 breakout tucks into the empty East bay beside the Pi.)
 			</p>
 			<div class="gallery">
 				<figure class="card-img">
 					<img src="/125b/part-enclosure.png" alt="DaierTek 125B enclosure shell and base lid" />
-					<figcaption><strong>DaierTek 125B / 1590N1 ($8.90)</strong> — 122 × 66 × 39.5 mm die-cast aluminium box with top-mounted North wall jacks.</figcaption>
+					<figcaption><strong>DaierTek 125B / 1590N1 ($8.90)</strong> - 122 × 66 × 39.5 mm die-cast aluminium box with top-mounted North wall jacks.</figcaption>
 				</figure>
 				<figure class="card-img">
 					<img src="/125b/part-pi-zero.png" alt="Raspberry Pi Zero 2 W with 40-pin header and thermal pad" />
-					<figcaption><strong>Raspberry Pi Zero 2 W ($15.00)</strong> — Mounts on 2 mm nylon standoffs with a 2 mm thermal pad to the aluminium base lid; microSD faces South.</figcaption>
+					<figcaption><strong>Raspberry Pi Zero 2 W ($15.00)</strong> - Mounts on 2 mm nylon standoffs with a 2 mm thermal pad to the aluminium base lid; microSD faces South.</figcaption>
 				</figure>
 				<figure class="card-img">
 					<img src="/125b/photo-wm8960-real.jpg" alt="Real photograph of SparkFun-style WM8960 audio codec breakout board" />
-					<figcaption><strong>WM8960 breakout (~$9.00, Design A)</strong> — Real bench photo showing the 24 MHz oscillator and dual 1×16 rows (22.86 mm spacing).</figcaption>
+					<figcaption><strong>WM8960 breakout (~$9.00, Design A DIY option)</strong> - Real bench photo showing the 24 MHz oscillator and dual 1×16 rows (not needed on Design B).</figcaption>
 				</figure>
 				<figure class="card-img">
-					<img src="/125b/part-hat.png" alt="Populated zero-125b-hat 2-layer through-hole PCB" />
-					<figcaption><strong>zero-125b-hat PCB (~$2.00 bare)</strong> — 57 × 65 mm 2-layer board holding power, 1 MΩ buffer, 2× G6K relays, MCP3008 ADC and wire pads.</figcaption>
+					<img src="/125b/part-hat.png" alt="Populated custom Design B SMD HAT PCB (zero-125b-hat-smd)" />
+					<figcaption><strong>Custom Design B SMD HAT (zero-125b-hat-smd)</strong> - 57 × 65 mm 2-layer board with factory-assembled PCM1808, PCM5102A, OPA2197, MCP3008, TPS562201 and 2× G6K relays.</figcaption>
 				</figure>
 				<figure class="card-img">
 					<img src="/125b/part-controls.png" alt="Panel hardware: five pots with knobs, two mini toggles, footswitch, jacks and LED" />
-					<figcaption><strong>Panel hardware (~$12.05)</strong> — 5× Alpha 9 mm B10K pots, 2× mini SPDT toggles, soft-touch SPST footswitch, 5 mm LED and top jacks.</figcaption>
+					<figcaption><strong>Panel hardware (~$12.05)</strong> - 5× Alpha 9 mm B10K pots, 2× mini SPDT toggles, soft-touch SPST footswitch, 5 mm LED and top jacks.</figcaption>
 				</figure>
 				<figure class="card-img">
-					<img src="/125b/assembly-exploded.png" alt="Exploded four-tier assembly view of the 125B pedal" />
-					<figcaption><strong>Exploded 4-tier stack</strong> — Base lid → Pi Zero 2 W + upside-down WM8960 → zero-125b-hat → top panel controls.</figcaption>
+					<img src="/125b/assembly-exploded.png" alt="Exploded two-board assembly view of the 125B pedal with custom Design B HAT" />
+					<figcaption><strong>Exploded 2-board stack (Design B)</strong> - Aluminium base lid → Raspberry Pi Zero 2 W → custom Design B SMD HAT → 125B shell and panel controls.</figcaption>
 				</figure>
 			</div>
 		</section>

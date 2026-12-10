@@ -1,0 +1,395 @@
+---
+// Pure-SVG interactive mysterious "Size L" pedal blueprint (7"+ wide touchscreen, 5 footswitches,
+// expanded jack bank, sharing the same modular Pi 5 + modular-audio internals as M).
+// Floats directly on the page with no background and explodes smoothly via --explode (0..1).
+---
+<svg
+	class="l-blueprint"
+	viewBox="0 -36 860 624"
+	role="img"
+	aria-label="Mysterious Size L floorboard blueprint: wide 7-inch or larger touchscreen, five footswitches, expanded jack bank, with the same modular Pi 5 and audio boards inside."
+>
+	<defs>
+		<pattern id="l-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+			<line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1" stroke-opacity="0.14" />
+		</pattern>
+		<pattern id="l-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+			<path d="M 16 0 L 0 0 0 16" fill="none" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.1" />
+		</pattern>
+		<linearGradient id="l-screen-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+			<stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.28" />
+			<stop offset="50%" stop-color="var(--panel)" stop-opacity="0.22" />
+			<stop offset="100%" stop-color="var(--accent)" stop-opacity="0.32" />
+		</linearGradient>
+	</defs>
+
+	<!-- Ground registration shadow (softens as layers explode) -->
+	<g class="l-shadow">
+		<polygon
+			points="135,332 455,448 730,304 410,192"
+			fill="currentColor"
+			fill-opacity="0.08"
+		/>
+	</g>
+
+	<!-- Vertical alignment guide lines (appear when exploded) -->
+	<g class="l-guides" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 5" stroke-opacity="0.45">
+		<line x1="154" y1="226" x2="154" y2="394" />
+		<line x1="454" y1="336" x2="454" y2="500" />
+		<line x1="712" y1="202" x2="712" y2="364" />
+		<line x1="410" y1="100" x2="410" y2="256" />
+	</g>
+
+	<!-- ================================================================ -->
+	<!-- LAYER 1: BASE CHASSIS PLATE (glides down on explode)             -->
+	<!-- ================================================================ -->
+	<g class="l-layer l-layer-base">
+		<!-- Extruded rim thickness -->
+		<polygon
+			points="146,320 456,434 720,296 720,308 456,446 146,332"
+			fill="var(--raised)"
+			stroke="var(--line)"
+			stroke-width="2.5"
+			stroke-linejoin="round"
+		/>
+		<!-- Base floor plate -->
+		<polygon
+			points="146,320 456,434 720,296 410,186"
+			fill="var(--page)"
+			stroke="var(--line)"
+			stroke-width="2.5"
+			stroke-linejoin="round"
+		/>
+		<polygon
+			points="160,318 455,426 706,294 411,192"
+			fill="url(#l-grid)"
+		/>
+		<!-- Cooling intake vent grille -->
+		<g stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" fill="none">
+			<ellipse cx="322" cy="300" rx="34" ry="18" />
+			<ellipse cx="322" cy="300" rx="22" ry="11.5" />
+			<ellipse cx="322" cy="300" rx="10" ry="5.5" />
+			<line x1="292" y1="290" x2="352" y2="310" />
+			<line x1="300" y1="314" x2="344" y2="286" />
+		</g>
+		<!-- Corner standoffs -->
+		<g fill="var(--accent)" stroke="var(--line)" stroke-width="1.5">
+			<circle cx="170" cy="318" r="4.5" />
+			<circle cx="454" cy="421" r="4.5" />
+			<circle cx="696" cy="296" r="4.5" />
+			<circle cx="410" cy="197" r="4.5" />
+		</g>
+		<text x="582" y="388" class="l-mono l-callout-text">WIDE BASE CHASSIS</text>
+	</g>
+
+	<!-- ================================================================ -->
+	<!-- LAYER 2: SHARED MODULAR INTERNALS (Pi 5 + modular-pi + audio)    -->
+	<!-- ================================================================ -->
+	<g class="l-layer l-layer-boards">
+		<!-- Module 1: Pi 5 + modular-pi HAT+ (left bay) -->
+		<g>
+			<polygon
+				points="214,296 346,344 424,302 292,254"
+				fill="var(--accent-2)"
+				fill-opacity="0.92"
+				stroke="var(--line)"
+				stroke-width="2.2"
+				stroke-linejoin="round"
+			/>
+			<!-- Pi 5 + RP2350 silicon blocks -->
+			<polygon points="274,288 310,301 334,288 298,275" fill="var(--page)" stroke="var(--line)" stroke-width="1.5" />
+			<polygon points="334,310 360,319 376,310 350,301" fill="var(--page)" stroke="var(--line)" stroke-width="1.5" />
+			<!-- Side JST-GH sockets -->
+			<polygon points="236,282 260,291 268,286 244,277" fill="var(--page)" stroke="var(--line)" stroke-width="1.4" />
+			<text x="275" y="317" class="l-board-lbl" transform="rotate(20 275 317)">PI 5 + MODULAR-PI</text>
+		</g>
+
+		<!-- 16-pin Audio Link FFC ribbon connecting Pi -> Audio -->
+		<polygon
+			points="396,316 436,330 452,321 412,307"
+			fill="var(--page)"
+			stroke="var(--line)"
+			stroke-width="1.8"
+			stroke-dasharray="4 3"
+		/>
+
+		<!-- Module 2: modular-audio 6-layer TAC5212 studio board (centre bay) -->
+		<g>
+			<polygon
+				points="424,332 544,376 600,346 480,302"
+				fill="var(--accent)"
+				fill-opacity="0.94"
+				stroke="var(--line)"
+				stroke-width="2.2"
+				stroke-linejoin="round"
+			/>
+			<!-- 6 relays + TAC5212 codec -->
+			<polygon points="454,328 476,336 486,330 464,322" fill="var(--page)" stroke="var(--line)" stroke-width="1.4" />
+			<polygon points="482,338 504,346 514,340 492,332" fill="var(--page)" stroke="var(--line)" stroke-width="1.4" />
+			<polygon points="510,348 532,356 542,350 520,342" fill="var(--page)" stroke="var(--line)" stroke-width="1.4" />
+			<text x="458" y="357" class="l-board-lbl" transform="rotate(20 458 357)">MODULAR-AUDIO</text>
+		</g>
+
+		<!-- Module 3: Open / mysterious expansion bay (right/rear bay) -->
+		<g>
+			<polygon
+				points="376,252 512,302 586,262 450,212"
+				fill="var(--panel)"
+				fill-opacity="0.45"
+				stroke="var(--line)"
+				stroke-width="2"
+				stroke-dasharray="6 4"
+				stroke-linejoin="round"
+			/>
+			<polygon
+				points="376,252 512,302 586,262 450,212"
+				fill="url(#l-hatch)"
+			/>
+			<text x="458" y="264" class="l-mono l-q-small" text-anchor="middle">? EXTRA I/O OR SWITCHES</text>
+		</g>
+
+		<text x="646" y="330" class="l-mono l-callout-text">SAME CORE AS M</text>
+	</g>
+
+	<!-- ================================================================ -->
+	<!-- LAYER 3: WIDE SLOPED CONSOLE + 7"+ SCREEN + 5 FOOTSWITCHES       -->
+	<!-- ================================================================ -->
+	<g class="l-layer l-layer-shell">
+		<!-- Rear jack bank protruding along north-east edge (more jacks!) -->
+		<g fill="var(--raised)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round">
+			<!-- Dual XLR/TRS combos -->
+			<ellipse cx="446" cy="144" rx="11" ry="8" />
+			<ellipse cx="476" cy="155" rx="11" ry="8" />
+			<!-- Stereo Balanced Out + FX Send/Return + Headphones + MIDI + Exp -->
+			<ellipse cx="508" cy="167" rx="7" ry="5.5" />
+			<ellipse cx="530" cy="175" rx="7" ry="5.5" />
+			<ellipse cx="552" cy="183" rx="7" ry="5.5" />
+			<ellipse cx="574" cy="191" rx="7" ry="5.5" />
+			<ellipse cx="598" cy="200" rx="8" ry="6" />
+			<ellipse cx="622" cy="209" rx="7" ry="5.5" />
+			<ellipse cx="644" cy="217" rx="7" ry="5.5" />
+			<ellipse cx="666" cy="225" rx="7" ry="5.5" />
+		</g>
+
+		<!-- Front vertical wall (thick sloped console) -->
+		<polygon
+			points="146,274 456,388 456,422 146,308"
+			fill="var(--raised)"
+			stroke="var(--line)"
+			stroke-width="2.8"
+			stroke-linejoin="round"
+		/>
+		<!-- Right angled side wall (taller at rear, lower at front kick-lip) -->
+		<polygon
+			points="456,388 720,248 720,294 456,422"
+			fill="var(--page)"
+			stroke="var(--line)"
+			stroke-width="2.8"
+			stroke-linejoin="round"
+		/>
+		<!-- Side wall mystery stripe & jack silhouettes -->
+		<polygon
+			points="518,356 688,266 688,284 518,374"
+			fill="var(--accent)"
+			fill-opacity="0.72"
+			stroke="var(--line)"
+			stroke-width="1.6"
+		/>
+
+		<!-- Sloped upper top deck -->
+		<polygon
+			class="l-shell-top"
+			points="146,274 456,388 720,248 410,136"
+			fill="var(--page)"
+			stroke="var(--line)"
+			stroke-width="2.8"
+			stroke-linejoin="round"
+		/>
+		<!-- Upper accent band housing the wide 7"+ display -->
+		<polygon
+			class="l-shell-band"
+			points="232,229 542,342 710,253 402,142"
+			fill="var(--panel)"
+			fill-opacity="0.28"
+			stroke="var(--line)"
+			stroke-width="2"
+			stroke-linejoin="round"
+		/>
+
+		<!-- LARGE 7"+ WIDESCREEN TOUCH DISPLAY -->
+		<g>
+			<!-- Outer dark bezel -->
+			<polygon
+				points="266,228 532,324 654,259 390,164"
+				fill="var(--line)"
+				stroke="var(--line)"
+				stroke-width="2.4"
+				stroke-linejoin="round"
+			/>
+			<!-- Active glowing display area -->
+			<polygon
+				points="278,228 530,318 640,260 390,171"
+				fill="url(#l-screen-glow)"
+				stroke="var(--accent-2)"
+				stroke-width="1.2"
+			/>
+			<!-- Mysterious signal-chain blocks & waveform across the 7"+ screen -->
+			<g stroke="var(--accent-2)" stroke-width="1.5" fill="none" stroke-opacity="0.85">
+				<polygon points="318,225 360,240 384,227 342,212" fill="var(--accent)" fill-opacity="0.35" />
+				<polygon points="378,246 420,261 444,248 402,233" fill="var(--accent-2)" fill-opacity="0.35" />
+				<polygon points="438,268 480,283 504,270 462,255" fill="var(--panel)" fill-opacity="0.45" />
+				<polygon points="498,289 540,304 564,291 522,276" fill="var(--accent)" fill-opacity="0.35" />
+				<line x1="364" y1="234" x2="386" y2="242" />
+				<line x1="424" y1="255" x2="446" y2="263" />
+				<line x1="484" y1="277" x2="506" y2="285" />
+			</g>
+			<!-- Enigmatic "?" watermark & 7"+ label on the display -->
+			<text x="458" y="238" class="l-screen-mark" text-anchor="middle">?</text>
+			<text x="454" y="264" class="l-screen-sub" text-anchor="middle" transform="rotate(19.5 454 264)">7″+ WIDE TOUCH · OPEN SPEC</text>
+		</g>
+
+		<!-- Rotary encoder + 2 utility buttons beside screen -->
+		<g stroke="var(--line)" stroke-width="2">
+			<ellipse cx="658" cy="238" rx="14" ry="8.5" fill="var(--raised)" />
+			<ellipse cx="658" cy="229" rx="12" ry="7.5" fill="var(--text)" />
+			<line x1="658" y1="229" x2="665" y2="225" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+			<ellipse cx="624" cy="222" rx="7" ry="4.5" fill="var(--raised)" />
+			<ellipse cx="604" cy="214" rx="7" ry="4.5" fill="var(--raised)" />
+		</g>
+
+		<!-- 5 FOOTSWITCHES ALONG THE LOWER FRONT ROW -->
+		{[0, 1, 2, 3, 4].map((i) => {
+			const t = i / 4;
+			const fx = 194 + t * 238;
+			const fy = 280 + t * 87;
+			const lx = fx + 14;
+			const ly = fy - 14;
+			const lit = i === 0 || i === 2 || i === 4;
+			return (
+				<g>
+					{/* Status LED above each footswitch */}
+					<ellipse
+						cx={lx}
+						cy={ly}
+						rx="5"
+						ry="3.2"
+						fill={lit ? (i === 2 ? 'var(--accent)' : 'var(--accent-2)') : 'var(--raised)'}
+						stroke="var(--line)"
+						stroke-width="1.6"
+					/>
+					{/* Chrome washer & hex nut */}
+					<ellipse cx={fx} cy={fy} rx="13" ry="7.8" fill="var(--raised)" stroke="var(--line)" stroke-width="2" />
+					{/* Plunger column */}
+					<rect x={fx - 6.5} y={fy - 14} width="13" height="14" fill="var(--page)" stroke="var(--line)" stroke-width="2" />
+					<ellipse cx={fx} cy={fy - 14} rx="6.5" ry="4" fill="var(--raised)" stroke="var(--line)" stroke-width="2" />
+					<text x={fx - 13} y={fy + 16} class="l-fs-num">{i + 1}</text>
+				</g>
+			);
+		})}
+
+		<!-- Clean minimal blueprint annotations -->
+		<g class="l-labels">
+			<line x1="560" y1="168" x2="604" y2="122" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.55" />
+			<text x="612" y="122" class="l-mono">MORE JACKS · I/O BANK</text>
+			<text x="612" y="138" class="l-mono l-sub">XLR · STEREO · FX LOOP · MIDI · EXP</text>
+
+			<line x1="214" y1="224" x2="152" y2="180" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.55" />
+			<text x="144" y="176" class="l-mono" text-anchor="end">7″+ TOUCHSCREEN</text>
+			<text x="144" y="192" class="l-mono l-sub" text-anchor="end">YOUR CHOICE OF PANEL</text>
+		</g>
+	</g>
+</svg>
+
+<style>
+	.l-blueprint {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		color: var(--text);
+		--bp-ink: var(--text);
+	}
+	.l-blueprint [stroke='var(--line)'] {
+		stroke: var(--bp-ink);
+	}
+	.l-layer {
+		transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+		will-change: transform;
+	}
+	.l-layer-base {
+		transform: translateY(calc(var(--explode, 0) * 74px));
+	}
+	.l-layer-boards {
+		transform: translateY(calc(var(--explode, 0) * 18px));
+		opacity: calc(0.08 + var(--explode, 0) * 0.92);
+	}
+	.l-layer-shell {
+		transform: translateY(calc(var(--explode, 0) * -86px));
+	}
+	.l-shell-top {
+		fill-opacity: calc(1 - var(--explode, 0) * 0.34);
+		transition: fill-opacity 0.5s ease;
+	}
+	.l-guides {
+		opacity: var(--explode, 0);
+		transition: opacity 0.45s ease;
+	}
+	.l-shadow {
+		opacity: calc(1 - var(--explode, 0) * 0.55);
+		transition: opacity 0.5s ease;
+	}
+	.l-callout-text {
+		opacity: var(--explode, 0);
+		transition: opacity 0.45s ease;
+		font-size: 11px;
+		letter-spacing: 0.06em;
+	}
+	.l-mono {
+		font-family: var(--mono);
+		font-size: 12px;
+		font-weight: 500;
+		fill: currentColor;
+		letter-spacing: 0.05em;
+	}
+	.l-sub {
+		font-size: 10.5px;
+		opacity: 0.68;
+	}
+	.l-board-lbl {
+		font-family: var(--mono);
+		font-size: 10px;
+		font-weight: 500;
+		fill: var(--on-fill);
+		letter-spacing: 0.04em;
+	}
+	.l-screen-mark {
+		font-family: var(--sans);
+		font-size: 46px;
+		font-weight: 700;
+		fill: var(--accent);
+		opacity: 0.92;
+	}
+	.l-screen-sub {
+		font-family: var(--mono);
+		font-size: 11px;
+		font-weight: 500;
+		fill: #eef4f7;
+		letter-spacing: 0.08em;
+	}
+	.l-fs-num {
+		font-family: var(--mono);
+		font-size: 11px;
+		font-weight: 500;
+		fill: currentColor;
+		opacity: 0.72;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.l-layer,
+		.l-guides,
+		.l-shadow,
+		.l-shell-top,
+		.l-callout-text {
+			transition: none !important;
+		}
+	}
+</style>
