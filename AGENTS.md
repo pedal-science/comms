@@ -44,4 +44,4 @@ that live elsewhere.
   (Hammond 1456RH3) and its 8.8″ screen, and the 1590DD box with its 2.4″ screen, shown as the other
   build anyone might make (owner, 2026-10-20). comms holds only their renders.
 - No brand marks of competitors beyond naming them.
-- Commit to `main`; pushes wait for the owner's say-so.
+- Commit to `main`.
